@@ -1,21 +1,21 @@
 {
  "format": 1,
- "version": "20261102T202434Z",
+ "version": "20261203T124045Z",
  "file": "la-graph.bin.gz",
- "sha256": "e0c77c8fe5e023cf898b381c896e94076317f6c93acbf85a1b5fcb03f3fade96",
- "bytes_gz": 6789186,
- "bytes_raw": 17699328,
- "nodes": 343858,
- "edges": 442048,
- "geom_points": 225230,
+ "sha256": "0d6acf57f32c80e1226f1da607a6b794620e4032a4dbeec36db8129a9f550a73",
+ "bytes_gz": 6792489,
+ "bytes_raw": 17717040,
+ "nodes": 344266,
+ "edges": 442496,
+ "geom_points": 225268,
  "bbox": [
   -118.96,
   33.7,
   -117.64,
   34.83
  ],
- "osm_timestamp": "2026-11-01T21:05:57Z",
- "built": "2026-11-02T20:31:41+00:00",
+ "osm_timestamp": "2026-12-01T20:25:00Z",
+ "built": "2026-12-03T12:55:32+00:00",
  "turn_costs_s": {
   "signal": 8.0,
   "right": 4.0,
@@ -24,10 +24,10 @@
  },
  "vmax_mps": 30.6,
  "whitelist": {
-  "wl_osm_dual_left": 4050,
+  "wl_osm_dual_left": 4052,
   "wl_ladot_matched": 215,
   "wl_hand_matched": 0,
-  "wl_approaches": 3334
+  "wl_approaches": 3336
  },
  "probes": [
   {
