@@ -1,52 +1,63 @@
 {
- "version": "20261203T124045Z",
+ "version": "20261219T063337Z",
  "counts": {
   "selftest": "ok",
-  "signals": 29709,
-  "ways_in_file": 969016,
-  "car_ways": 282637,
-  "service_ways_left_out": 373741,
-  "car_forbidden_ways": 12601,
+  "signals": 29732,
+  "all_way_stop_signs": 9660,
+  "ways_in_file": 972735,
+  "car_ways": 284051,
+  "service_ways_left_out": 374135,
+  "car_forbidden_ways": 12693,
   "ways_missing_nodes": 0,
-  "existing_restrictions": 32904,
-  "junctions": 294238,
-  "pieces": 443628,
-  "isolated_rings_dropped": 9,
-  "osm_dual_left_unsignalized": 955,
+  "existing_restrictions": 32966,
+  "junctions": 294601,
+  "pieces": 444027,
+  "isolated_rings_dropped": 10,
+  "osm_dual_left_unsignalized": 962,
   "osm_dual_left_not_at_junction": 4,
-  "wl_osm_dual_left": 4052,
+  "wl_osm_dual_left": 4056,
   "wl_ladot_signs_in": 243,
   "wl_ladot_matched": 215,
   "wl_ladot_unmatched": 28,
+  "wl_ladot_arrow_rows": 1213,
+  "wl_ladot_arrow_matched": 2064,
+  "wl_ladot_arrow_unmatched": 68,
+  "wl_ladot_arrow_no_approach_named": 36,
   "wl_hand_rows": 0,
   "wl_hand_matched": 0,
-  "wl_approaches": 3336,
-  "wl_pocket_moves": 249,
-  "blocked_geo": 4782,
-  "blocked_permissive": 279722,
-  "blocked_yield": 114741,
-  "ex_continuation": 7836,
-  "ex_freeway": 547,
-  "ex_no_conflict": 11337,
-  "ex_roundabout": 1391,
-  "ex_whitelist": 3571,
-  "leftish": 423927,
-  "blocked_share_of_leftish": 0.9418,
+  "wl_approaches": 4884,
+  "wl_pocket_moves": 291,
+  "blocked_geo": 4646,
+  "blocked_permissive": 278225,
+  "blocked_yield": 114736,
+  "ex_continuation": 7862,
+  "ex_freeway": 550,
+  "ex_no_conflict": 11288,
+  "ex_roundabout": 1438,
+  "ex_whitelist": 5188,
+  "leftish": 423933,
+  "ok_all_way_stop": 27621,
+  "ok_no_oncoming": 4646,
+  "ok_one_lane_oncoming": 9769,
+  "ok_quiet_crossing": 235515,
+  "blocked_share_of_leftish": 0.9379,
+  "rule_ok_lefts": 277551,
+  "rule_blocked_share_of_leftish": 0.2832,
   "osm_restr_ignored_value": 10,
-  "osm_restr_unresolved": 18742,
-  "osm_restr_applied_no": 5094,
-  "osm_restr_via_way_skipped": 5291,
-  "osm_restr_applied_only": 1758,
-  "osm_restr_via_not_in_graph": 659,
+  "osm_restr_unresolved": 18763,
+  "osm_restr_applied_no": 5109,
+  "osm_restr_via_way_skipped": 5304,
+  "osm_restr_applied_only": 1766,
+  "osm_restr_via_not_in_graph": 664,
   "osm_restr_not_for_cars": 1197,
   "osm_restr_malformed": 156,
-  "dead_ends": 50615,
+  "dead_ends": 50605,
   "nodes_over_16_roads": 0,
-  "arrow_moves_open": 1075899,
-  "car_moves_open": 1471648,
-  "islands_dropped": 479,
+  "arrow_moves_open": 1354830,
+  "car_moves_open": 1472134,
+  "islands_dropped": 480,
   "edges_in_islands": 1132,
-  "largest_component_edges": 442496
+  "largest_component_edges": 442895
  },
  "blocked_sample": [
   {
@@ -54,350 +65,400 @@
    "lon": -118.145242,
    "from": "Palm Avenue",
    "to": "West Main Street",
-   "class": "geo"
+   "class": "geo",
+   "rule_ok": true
   },
   {
-   "lat": 34.006646,
-   "lon": -117.716886,
-   "from": "Tano Street",
-   "to": "Van Horn Circle East",
-   "class": "yield"
+   "lat": 33.98747,
+   "lon": -117.754855,
+   "from": "Windmill Creek Road",
+   "to": "Avenida Hacienda",
+   "class": "permissive",
+   "rule_ok": true
   },
   {
-   "lat": 34.257571,
-   "lon": -118.784751,
-   "from": "Weller Court",
-   "to": "Tuttle Avenue",
-   "class": "yield"
+   "lat": 34.293971,
+   "lon": -118.677372,
+   "from": "Painted Pony Circle",
+   "to": "Little Feather Avenue",
+   "class": "permissive",
+   "rule_ok": true
   },
   {
-   "lat": 34.291984,
-   "lon": -118.762175,
-   "from": "Legacy Drive",
-   "to": "Moonstone Avenue",
-   "class": "permissive"
+   "lat": 34.147239,
+   "lon": -118.840023,
+   "from": "Breckford Court",
+   "to": "Creekwood Street",
+   "class": "permissive",
+   "rule_ok": true
   },
   {
-   "lat": 34.072261,
-   "lon": -118.413279,
-   "from": "North Roxbury Drive",
-   "to": "Elevado Avenue",
-   "class": "permissive"
+   "lat": 34.068806,
+   "lon": -118.068758,
+   "from": "Telstar Avenue",
+   "to": "Aerojet Avenue",
+   "class": "permissive",
+   "rule_ok": true
   },
   {
-   "lat": 34.037087,
-   "lon": -118.492044,
-   "from": "Alta Avenue",
-   "to": "19th Street",
-   "class": "permissive"
+   "lat": 34.247766,
+   "lon": -118.414669,
+   "from": "Haddon Avenue",
+   "to": "Correnti Street",
+   "class": "permissive",
+   "rule_ok": true
   },
   {
-   "lat": 33.88718,
-   "lon": -118.181815,
-   "from": "Ansmith Avenue",
-   "to": "Motz Street",
-   "class": "permissive"
+   "lat": 33.751674,
+   "lon": -117.797351,
+   "from": "Gwen Avenue",
+   "to": "Red Hill Avenue",
+   "class": "yield",
+   "rule_ok": true
   },
   {
-   "lat": 33.806222,
-   "lon": -118.212198,
-   "from": "West 27th Street",
-   "to": "Caspian Avenue",
-   "class": "permissive"
+   "lat": 34.0078,
+   "lon": -117.973686,
+   "from": "South Angelcrest Drive",
+   "to": "Three Palms Street",
+   "class": "yield",
+   "rule_ok": true
   },
   {
-   "lat": 33.881003,
-   "lon": -117.867906,
-   "from": "North Bradford Avenue",
-   "to": "West Madison Avenue",
-   "class": "permissive"
+   "lat": 34.162999,
+   "lon": -118.096149,
+   "from": "Bella Vista Avenue",
+   "to": "Cooley Place",
+   "class": "yield",
+   "rule_ok": true
   },
   {
-   "lat": 34.069534,
-   "lon": -118.170726,
-   "from": "Lansdowne Avenue",
-   "to": "O Sullivan Drive",
-   "class": "permissive"
+   "lat": 34.041985,
+   "lon": -117.947722,
+   "from": "North Stimson Avenue",
+   "to": "Fairgrove Avenue",
+   "class": "yield",
+   "rule_ok": true
   },
   {
-   "lat": 34.226313,
-   "lon": -118.263642,
-   "from": "Cedarbend Drive",
-   "to": "Ferntree Place",
-   "class": "permissive"
+   "lat": 34.592461,
+   "lon": -118.153669,
+   "from": "Willowvale Road",
+   "to": "Palm Tree Way",
+   "class": "permissive",
+   "rule_ok": true
   },
   {
-   "lat": 33.85509,
-   "lon": -117.779736,
-   "from": "East Camino Correr",
-   "to": "North Avenida Palmera",
-   "class": "permissive"
+   "lat": 33.746095,
+   "lon": -117.950342,
+   "from": "Stern Avenue",
+   "to": "Deanann Place",
+   "class": "permissive",
+   "rule_ok": true
   },
   {
-   "lat": 34.07683,
-   "lon": -117.956437,
-   "from": "Channing Street",
+   "lat": 34.064988,
+   "lon": -117.970091,
+   "from": "Whitesell Street",
    "to": "Van Wig Avenue",
-   "class": "permissive"
+   "class": "permissive",
+   "rule_ok": true
   },
   {
-   "lat": 33.79048,
-   "lon": -117.809513,
-   "from": "East Vine Avenue",
-   "to": "South Esplanade Street",
-   "class": "yield"
+   "lat": 33.893252,
+   "lon": -118.078163,
+   "from": "Elaine Avenue",
+   "to": "Ferina Street",
+   "class": "permissive",
+   "rule_ok": true
   },
   {
-   "lat": 34.525947,
-   "lon": -118.192876,
-   "from": "Roca Trail",
-   "to": "Crown Valley Road",
-   "class": "yield"
+   "lat": 33.813787,
+   "lon": -118.117981,
+   "from": "Rosebay Street",
+   "to": "Pageantry Street",
+   "class": "permissive",
+   "rule_ok": true
   },
   {
-   "lat": 33.75979,
-   "lon": -117.905682,
-   "from": "Mar Les Drive",
-   "to": "Westminster Boulevard",
-   "class": "permissive"
+   "lat": 33.913291,
+   "lon": -117.943218,
+   "from": "Burwood Street",
+   "to": "Avenida Santa Anita",
+   "class": "yield",
+   "rule_ok": true
   },
   {
-   "lat": 33.929816,
-   "lon": -117.916167,
-   "from": "Harbor Lake Avenue",
-   "to": "Wood Lake Drive",
-   "class": "permissive"
+   "lat": 33.82975,
+   "lon": -117.968472,
+   "from": "West Mall Avenue",
+   "to": "South Topo Street",
+   "class": "yield",
+   "rule_ok": true
   },
   {
-   "lat": 34.108202,
-   "lon": -117.802754,
-   "from": "North Walnut Avenue",
-   "to": "Dakota Court",
-   "class": "permissive"
+   "lat": 34.184411,
+   "lon": -118.32649,
+   "from": "Victory Boulevard",
+   "to": "North Griffith Park Drive",
+   "class": "permissive",
+   "rule_ok": false
   },
   {
-   "lat": 33.74883,
-   "lon": -117.918776,
-   "from": "West 5th Street",
-   "to": "North Figueroa Street",
-   "class": "permissive"
+   "lat": 33.818613,
+   "lon": -118.065336,
+   "from": "East Kinmount Street",
+   "to": "Maple Street",
+   "class": "permissive",
+   "rule_ok": true
   },
   {
-   "lat": 33.70197,
-   "lon": -117.767104,
-   "from": "Carver",
-   "to": "Lewis",
-   "class": "permissive"
+   "lat": 33.700347,
+   "lon": -117.76645,
+   "from": "Salk",
+   "to": "Carver",
+   "class": "yield",
+   "rule_ok": true
   },
   {
-   "lat": 33.896347,
-   "lon": -117.870595,
-   "from": "Wooden Drive",
-   "to": "Bastanchury Road",
-   "class": "yield"
+   "lat": 33.928505,
+   "lon": -118.20895,
+   "from": "Sanborn Avenue",
+   "to": "California Avenue",
+   "class": "permissive",
+   "rule_ok": true
   },
   {
-   "lat": 33.922304,
-   "lon": -117.882248,
-   "from": "Guava Place",
+   "lat": 33.922286,
+   "lon": -117.882833,
+   "from": "South State College Boulevard",
    "to": "Avocado Street",
-   "class": "yield"
+   "class": "permissive",
+   "rule_ok": false
   },
   {
-   "lat": 34.06926,
-   "lon": -118.387693,
-   "from": "Clifton Way",
-   "to": "North Almont Drive",
-   "class": "permissive"
+   "lat": 34.067061,
+   "lon": -118.387683,
+   "from": "North Almont Drive",
+   "to": "Wilshire Boulevard",
+   "class": "permissive",
+   "rule_ok": false
   },
   {
-   "lat": 33.853558,
-   "lon": -117.933349,
-   "from": "West Chevy Chase Drive",
-   "to": "North Condor Street",
-   "class": "permissive"
+   "lat": 34.388439,
+   "lon": -118.603347,
+   "from": "Wallace Place",
+   "to": "Kendall Lane",
+   "class": "yield",
+   "rule_ok": true
   },
   {
-   "lat": 33.717397,
-   "lon": -117.762703,
-   "from": "Park Place",
-   "to": "Ensueno",
-   "class": "permissive"
+   "lat": 33.763504,
+   "lon": -117.975739,
+   "from": "Hale Circle",
+   "to": "Mays Avenue",
+   "class": "yield",
+   "rule_ok": true
   },
   {
-   "lat": 33.979726,
-   "lon": -118.348849,
-   "from": "East Ellis Avenue",
-   "to": "Welton Way",
-   "class": "yield"
+   "lat": 33.828936,
+   "lon": -118.170899,
+   "from": "Gaviota Avenue",
+   "to": "Roosevelt Road",
+   "class": "permissive",
+   "rule_ok": true
   },
   {
-   "lat": 34.057464,
-   "lon": -117.95016,
-   "from": "South Sunset Avenue",
-   "to": "Windward",
-   "class": "permissive"
+   "lat": 34.271861,
+   "lon": -118.474844,
+   "from": "Danube Avenue",
+   "to": "San Fernando Mission Boulevard",
+   "class": "yield",
+   "rule_ok": false
   },
   {
-   "lat": 34.446746,
-   "lon": -118.544219,
-   "from": "Cunningham Drive",
-   "to": "Hillsborough Parkway",
-   "class": "yield"
+   "lat": 34.150492,
+   "lon": -118.50145,
+   "from": "Bosque Drive",
+   "to": "Estrondo Place",
+   "class": "permissive",
+   "rule_ok": true
   },
   {
-   "lat": 34.031691,
-   "lon": -118.371117,
-   "from": "Perry Drive",
-   "to": "South Fairfax Avenue",
-   "class": "yield"
+   "lat": 33.880538,
+   "lon": -118.20058,
+   "from": "Orleans Way",
+   "to": "Muriel Avenue",
+   "class": "yield",
+   "rule_ok": true
   },
   {
-   "lat": 34.131531,
-   "lon": -117.779996,
-   "from": "Old Ranch Road",
-   "to": "Oak View Lane",
-   "class": "permissive"
+   "lat": 33.889066,
+   "lon": -117.995614,
+   "from": "Calverton Drive",
+   "to": "Calverton Drive",
+   "class": "permissive",
+   "rule_ok": true
   },
   {
-   "lat": 33.987141,
-   "lon": -118.234829,
-   "from": "Regent Street",
-   "to": "Belgrave Avenue",
-   "class": "permissive"
+   "lat": 33.996532,
+   "lon": -118.476992,
+   "from": "Hampton Drive",
+   "to": "Rose Avenue",
+   "class": "permissive",
+   "rule_ok": true
   },
   {
-   "lat": 34.789132,
-   "lon": -118.501958,
-   "from": "210th Street West",
-   "to": "West Avenue C",
-   "class": "permissive"
+   "lat": 34.803678,
+   "lon": -118.572457,
+   "from": "250th Street West",
+   "to": "West Avenue B",
+   "class": "yield",
+   "rule_ok": true
   },
   {
-   "lat": 33.815692,
-   "lon": -118.33141,
-   "from": "West 232nd Street",
-   "to": "Almarosa Avenue",
-   "class": "permissive"
+   "lat": 34.220456,
+   "lon": -118.191786,
+   "from": "Angeles Crest Highway",
+   "to": "Greenridge Drive",
+   "class": "permissive",
+   "rule_ok": false
   },
   {
-   "lat": 33.931263,
-   "lon": -118.189389,
-   "from": "Imperial Highway",
-   "to": "Jackson Avenue",
-   "class": "permissive"
+   "lat": 33.763196,
+   "lon": -118.312302,
+   "from": "Pontevedra Drive",
+   "to": "Delasonde Drive",
+   "class": "permissive",
+   "rule_ok": true
   },
   {
-   "lat": 34.248531,
-   "lon": -118.513887,
-   "from": "Kinzie Street",
-   "to": "Chicopee Avenue",
-   "class": "permissive"
+   "lat": 34.105674,
+   "lon": -118.324006,
+   "from": "Vista del Mar Avenue",
+   "to": "Dix Street",
+   "class": "permissive",
+   "rule_ok": true
   },
   {
    "lat": 34.043626,
    "lon": -117.933992,
    "from": "Echelon Avenue",
    "to": "Harvestmoon Street",
-   "class": "permissive"
+   "class": "permissive",
+   "rule_ok": false
   },
   {
-   "lat": 34.108715,
-   "lon": -117.750999,
-   "from": "Williams Avenue",
-   "to": "West Foothill Boulevard",
-   "class": "permissive"
+   "lat": 34.027829,
+   "lon": -118.213782,
+   "from": "Garnet Street",
+   "to": "Marietta Street",
+   "class": "permissive",
+   "rule_ok": true
   },
   {
-   "lat": 33.769903,
-   "lon": -118.15025,
+   "lat": 33.769908,
+   "lon": -118.143735,
    "from": "East Colorado Street",
-   "to": "Loma Avenue",
-   "class": "permissive"
+   "to": "Roswell Avenue",
+   "class": "permissive",
+   "rule_ok": true
   },
   {
-   "lat": 34.183301,
-   "lon": -118.210203,
-   "from": "Camino San Rafael",
-   "to": "Flintridge Drive",
-   "class": "permissive"
+   "lat": 34.05461,
+   "lon": -118.46116,
+   "from": "Eisenhower Avenue",
+   "to": "Dewey Avenue",
+   "class": "permissive",
+   "rule_ok": true
   },
   {
-   "lat": 34.087851,
-   "lon": -118.146555,
-   "from": "Palm Avenue",
-   "to": "West Commonwealth Avenue",
-   "class": "permissive"
+   "lat": 34.17067,
+   "lon": -118.032179,
+   "from": "Santa Anita Avenue",
+   "to": "Via Granate Street",
+   "class": "permissive",
+   "rule_ok": true
   },
   {
-   "lat": 33.964021,
-   "lon": -118.005378,
-   "from": "Lodosa Drive",
-   "to": "Enramada Avenue",
-   "class": "permissive"
+   "lat": 33.975439,
+   "lon": -118.032675,
+   "from": "Penn Street",
+   "to": "Painter Avenue",
+   "class": "permissive",
+   "rule_ok": true
   },
   {
-   "lat": 34.055844,
-   "lon": -118.315475,
-   "from": "West 9th Street",
-   "to": "Westchester Place",
-   "class": "permissive"
+   "lat": 34.068934,
+   "lon": -118.330331,
+   "from": "West 3rd Street",
+   "to": "South Rimpau Boulevard",
+   "class": "permissive",
+   "rule_ok": false
   },
   {
-   "lat": 34.138807,
-   "lon": -118.250975,
-   "from": "South Glendale Avenue",
-   "to": "East Maple Street",
-   "class": "permissive"
+   "lat": 34.134473,
+   "lon": -118.257843,
+   "from": "West Acacia Avenue",
+   "to": "South Central Avenue",
+   "class": "yield",
+   "rule_ok": false
   },
   {
-   "lat": 34.662736,
-   "lon": -118.23569,
-   "from": "59th Street West",
-   "to": "Avenue K 13",
-   "class": "permissive"
+   "lat": 34.031185,
+   "lon": -117.721749,
+   "from": "Maxon Lane",
+   "to": "Humboldt Place",
+   "class": "permissive",
+   "rule_ok": true
   },
   {
-   "lat": 34.43975,
-   "lon": -118.556123,
-   "from": "Acacia Place",
-   "to": "",
-   "class": "yield"
-  },
-  {
-   "lat": 33.872808,
-   "lon": -118.364316,
-   "from": "Felton Lane",
-   "to": "Artesia Boulevard",
-   "class": "permissive"
-  },
-  {
-   "lat": 34.05449,
-   "lon": -118.281293,
-   "from": "James M Wood Boulevard",
-   "to": "James M Wood Boulevard",
-   "class": "permissive"
-  },
-  {
-   "lat": 34.201906,
-   "lon": -118.194561,
-   "from": "Foothill Boulevard",
-   "to": "Hobbs Drive",
-   "class": "permissive"
-  },
-  {
-   "lat": 34.466198,
-   "lon": -118.118719,
+   "lat": 34.371203,
+   "lon": -118.539725,
    "from": "",
-   "to": "Forest Ridge Road",
-   "class": "yield"
+   "to": "Valley Street",
+   "class": "yield",
+   "rule_ok": false
   },
   {
-   "lat": 34.054399,
-   "lon": -118.081982,
-   "from": "Walnut Grove Avenue",
+   "lat": 33.860716,
+   "lon": -118.241024,
+   "from": "Bishop Avenue",
+   "to": "Glenn Curtiss Street",
+   "class": "yield",
+   "rule_ok": false
+  },
+  {
+   "lat": 34.011114,
+   "lon": -118.277428,
+   "from": "West Martin Luther King Junior Boulevard",
+   "to": "Broadway Place",
+   "class": "permissive",
+   "rule_ok": false
+  },
+  {
+   "lat": 34.172216,
+   "lon": -118.357791,
+   "from": "Burbank Boulevard",
+   "to": "Clybourn Avenue",
+   "class": "permissive",
+   "rule_ok": false
+  },
+  {
+   "lat": 33.831832,
+   "lon": -118.361768,
+   "from": "",
    "to": "",
-   "class": "permissive"
+   "class": "permissive",
+   "rule_ok": true
+  },
+  {
+   "lat": 34.062225,
+   "lon": -118.401294,
+   "from": "Gregory Way",
+   "to": "South Rodeo Drive",
+   "class": "permissive",
+   "rule_ok": true
   }
  ],
  "probes": [
@@ -410,28 +471,28 @@
     "protected_lefts": 1,
     "max_climb": 10,
     "edges": 145,
-    "pops": 28890,
+    "pops": 28904,
     "s": 0.1
    },
    "arrow": {
-    "min": 21.5,
-    "km": 25.48,
-    "cost": 1289.7,
-    "protected_lefts": 0,
+    "min": 21.4,
+    "km": 25.28,
+    "cost": 1286.5,
+    "protected_lefts": 1,
     "max_climb": 10,
-    "edges": 151,
-    "pops": 20169,
+    "edges": 145,
+    "pops": 25122,
     "s": 0.1
    },
    "arrow_flat": {
-    "min": 21.5,
-    "km": 25.48,
-    "cost": 1294.1,
-    "protected_lefts": 0,
-    "max_climb": 10,
-    "edges": 151,
-    "pops": 19004,
-    "s": 0.1
+    "min": 26.6,
+    "km": 25.69,
+    "cost": 1945.3,
+    "protected_lefts": 2,
+    "max_climb": 8,
+    "edges": 193,
+    "pops": 59084,
+    "s": 0.2
    }
   },
   {
@@ -443,28 +504,28 @@
     "protected_lefts": 1,
     "max_climb": 12,
     "edges": 144,
-    "pops": 32372,
+    "pops": 32438,
     "s": 0.2
    },
    "arrow": {
     "min": 21.0,
-    "km": 25.34,
-    "cost": 1258.9,
-    "protected_lefts": 2,
+    "km": 25.31,
+    "cost": 1257.6,
+    "protected_lefts": 1,
     "max_climb": 12,
-    "edges": 151,
-    "pops": 24453,
+    "edges": 144,
+    "pops": 29302,
     "s": 0.1
    },
    "arrow_flat": {
-    "min": 21.4,
-    "km": 25.35,
-    "cost": 1503.0,
-    "protected_lefts": 2,
-    "max_climb": 12,
-    "edges": 153,
-    "pops": 44003,
-    "s": 0.2
+    "min": 28.0,
+    "km": 29.57,
+    "cost": 2139.6,
+    "protected_lefts": 1,
+    "max_climb": 7,
+    "edges": 207,
+    "pops": 131594,
+    "s": 0.6
    }
   },
   {
@@ -476,61 +537,61 @@
     "protected_lefts": 1,
     "max_climb": 10,
     "edges": 239,
-    "pops": 93336,
+    "pops": 93525,
     "s": 0.4
    },
    "arrow": {
-    "min": 33.7,
-    "km": 41.02,
-    "cost": 2020.1,
+    "min": 33.6,
+    "km": 41.0,
+    "cost": 2017.5,
     "protected_lefts": 1,
     "max_climb": 10,
-    "edges": 230,
-    "pops": 81109,
+    "edges": 242,
+    "pops": 90106,
     "s": 0.4
    },
    "arrow_flat": {
-    "min": 33.7,
-    "km": 41.02,
-    "cost": 2172.9,
+    "min": 46.1,
+    "km": 46.04,
+    "cost": 3301.3,
     "protected_lefts": 1,
-    "max_climb": 10,
-    "edges": 230,
-    "pops": 96020,
-    "s": 0.4
+    "max_climb": 9,
+    "edges": 329,
+    "pops": 208769,
+    "s": 0.9
    }
   },
   {
    "name": "long-beach\u2192burbank",
    "car": {
     "min": 39.8,
-    "km": 54.26,
+    "km": 54.27,
     "cost": 2390.0,
     "protected_lefts": 0,
     "max_climb": 7,
-    "edges": 251,
-    "pops": 97479,
-    "s": 0.5
+    "edges": 255,
+    "pops": 97628,
+    "s": 0.4
    },
    "arrow": {
     "min": 42.4,
-    "km": 55.25,
-    "cost": 2545.7,
+    "km": 55.03,
+    "cost": 2543.8,
     "protected_lefts": 0,
     "max_climb": 7,
-    "edges": 269,
-    "pops": 100290,
-    "s": 0.6
+    "edges": 271,
+    "pops": 110378,
+    "s": 0.5
    },
    "arrow_flat": {
-    "min": 42.4,
-    "km": 55.25,
-    "cost": 2639.1,
-    "protected_lefts": 0,
+    "min": 47.8,
+    "km": 55.9,
+    "cost": 3737.3,
+    "protected_lefts": 2,
     "max_climb": 7,
-    "edges": 269,
-    "pops": 119796,
-    "s": 0.6
+    "edges": 318,
+    "pops": 318708,
+    "s": 1.4
    }
   }
  ]
