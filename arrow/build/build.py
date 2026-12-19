@@ -89,7 +89,9 @@ RANK = {"motorway": 10, "trunk": 9, "primary": 8, "secondary": 7, "tertiary": 6,
         "unclassified": 5, "residential": 5, "road": 5, "living_street": 4,
         "motorway_link": 3, "trunk_link": 3, "primary_link": 3, "secondary_link": 3, "tertiary_link": 3}
 LEFT_TOKENS = {"left", "sharp_left"}
-LANE_KEYS = ("turn:lanes", "turn:lanes:forward", "turn:lanes:backward")
+LANE_KEYS = ("turn:lanes", "turn:lanes:forward", "turn:lanes:backward", "lanes", "lanes:forward", "lanes:backward")
+# lanes per direction when a road has no lanes tag (Dec 14 rule: a left across one lane of traffic is fine)
+LANES_DEFAULT = {"motorway": 3, "trunk": 3, "primary": 2, "secondary": 2, "tertiary": 2}
 
 # --- geometry knobs ---------------------------------------------------------------
 PROBE_M = 20.0          # a leg's bearing = node -> the point 20 m along it
@@ -98,6 +100,7 @@ HAIRPIN = 165.0         # |turn| beyond this = U-turn-like
 ONCOMING = 60.0         # an inbound leg within ±60° of dead ahead is oncoming traffic
 CONTINUATION = 100.0    # following the main road around a bend, up to 100°
 SIGNAL_R = 35.0         # a traffic signal within 35 m makes a junction signalized
+ALLWAY_R = 25.0         # a stop=all sign within 25 m makes an unsignalized junction an all-way stop
 MEDIAN_M = 45.0         # a connector shorter than this into an opposing one-way = median crossing
 POCKET_M = 150.0        # a separately mapped left pocket, up to 150 m
 EPS = 0.01              # lane offset on the chord circle, degrees
@@ -269,6 +272,7 @@ class Ctx:
         self.way_pieces = {}
         self.legs_at = defaultdict(list)   # node -> [leg key = piece*2 + end], ascending piece
         self.signals = Grid()
+        self.allway = Grid()
         self.jgrid = Grid(0.001)
         self._len = {}
         self._legs = {}
@@ -351,17 +355,28 @@ class Ctx:
             return True
         return False
 
+    def allway_stop(self, lat, lon):
+        for _ in self.allway.near(lat, lon, ALLWAY_R):
+            return True
+        return False
+
 
 def read_signals(path, ctx, st):
-    n = 0
+    n = a = 0
     fp = osmium.FileProcessor(path, osmium.osm.NODE).with_filter(
-        osmium.filter.TagFilter(("highway", "traffic_signals")))
+        osmium.filter.TagFilter(("highway", "traffic_signals"), ("highway", "stop")))
     for node in fp:
         loc = node.location
-        if loc.valid():
+        if not loc.valid():
+            continue
+        if node.tags.get("highway") == "traffic_signals":
             ctx.signals.add(loc.lat, loc.lon, node.id)
             n += 1
+        elif node.tags.get("stop") == "all":
+            ctx.allway.add(loc.lat, loc.lon, node.id)
+            a += 1
     st.count("signals", n)
+    st.count("all_way_stop_signs", a)
 
 
 def read_graph(path, ctx, st):
@@ -545,7 +560,70 @@ def conflict_class(ctx, A, B, legs, signalized):
     return None
 
 
-def classify_junction(ctx, legs, signalized, wl_app, wl_move, stats, blocked, protected):
+def _int_lanes(v):
+    try:
+        n = int(float(str(v).split(";")[0].strip()))
+    except (TypeError, ValueError):
+        return None
+    return n if 1 <= n <= 12 else None
+
+
+def lanes_toward(ctx, L):
+    """Lanes of traffic arriving at the junction on leg L: OSM lanes tags, else a default by road class."""
+    w = ctx.ways[ctx.P_way[L.piece]]
+    t = w.tags
+    if w.oneway != 0:
+        n = _int_lanes(t.get("lanes"))
+        if n is None:
+            n = _int_lanes(t.get("lanes:forward" if w.oneway == 1 else "lanes:backward"))
+    else:
+        # leg key end 0 = the junction sits at the piece's start, so arriving traffic runs against the way
+        n = _int_lanes(t.get("lanes:backward" if (L.key & 1) == 0 else "lanes:forward"))
+        if n is None:
+            tot = _int_lanes(t.get("lanes"))
+            if tot is not None:
+                n = max(1, tot // 2)                 # 3 = one each way plus a centre turn lane
+    if n is None:
+        n = LANES_DEFAULT.get(w.hw, 1)
+    return n
+
+
+def oncoming_lanes(ctx, A, B, legs):
+    """Most lanes in any stream coming at a driver turning left from A onto B (0 = nobody oncoming)."""
+    n = 0
+    for X in legs:
+        if X is A or not X.arr:
+            continue
+        if abs(turn(A.hin, X.alpha)) <= ONCOMING:
+            n = max(n, lanes_toward(ctx, X))
+    if ctx.piece_len(B.piece) <= MEDIAN_M and B.far in ctx.J:       # divided road: the far carriageway
+        for D in ctx.legs(B.far):
+            if D.piece == B.piece or not D.arr or D.oneway == 0:
+                continue
+            if abs(turn(A.hin, D.hin)) >= 150.0:
+                n = max(n, lanes_toward(ctx, D))
+    return n
+
+
+def rule_ok(ctx, A, B, legs, signalized, kind):
+    """Charlie's Dec 14 rules for a left with no arrow. Returns why it's fine, or None (still unprotected).
+    "one lane of traffic is fine": only crossing 2+ lanes counts. All-way stops are fine."""
+    if kind == "geo":
+        return "no_oncoming"                         # signal, and nobody coming the other way
+    if signalized:
+        n = oncoming_lanes(ctx, A, B, legs) or 2     # permissive with no oncoming leg found: assume the worst
+        return "one_lane_oncoming" if n <= 1 else None
+    if ctx.allway_stop(A.lat, A.lon):
+        return "all_way_stop"
+    n = oncoming_lanes(ctx, A, B, legs)
+    for X in legs:
+        if X is A or not X.arr or X.rank < A.rank:
+            continue                                 # lower-class traffic stops for us
+        n = max(n, lanes_toward(ctx, X))
+    return "quiet_crossing" if n <= 1 else None
+
+
+def classify_junction(ctx, legs, signalized, wl_app, wl_move, stats, blocked, protected, relaxed=None):
     for A in legs:
         if not A.arr:
             continue
@@ -572,6 +650,11 @@ def classify_junction(ctx, legs, signalized, wl_app, wl_move, stats, blocked, pr
                 continue
             stats["blocked_" + k] += 1
             blocked.append((A.key, B.key, k))
+            if relaxed is not None:
+                why = rule_ok(ctx, A, B, legs, signalized, k)
+                if why:
+                    stats["ok_" + why] += 1
+                    relaxed.append((A.key, B.key))
 
 
 # =============================================================================
@@ -723,6 +806,76 @@ def resolve_hand(ctx, rows, st):
     return out
 
 
+COMPASS = {"N": 0.0, "NE": 45.0, "E": 90.0, "SE": 135.0, "S": 180.0, "SW": 225.0, "W": 270.0, "NW": 315.0}
+
+
+def read_ladot_arrows(path, st):
+    """ladot_arrows.csv: City of LA signals with protected lefts (LADOT records ~2014-16 + Vision Zero)."""
+    rows = []
+    if not os.path.exists(path):
+        st.warn(f"{os.path.basename(path)} missing: no LADOT arrows this build")
+        return rows
+    with open(path, newline="") as f:
+        lines = [ln for ln in f if ln.strip() and not ln.lstrip().startswith("#")]
+    for i, r in enumerate(csv.DictReader(lines)):
+        try:
+            hs = [COMPASS[h.strip().upper()] for h in (r.get("headings") or "").split(";") if h.strip()]
+            rows.append({"lat": float(r["lat"]), "lon": float(r["lon"]), "name": r.get("name", ""),
+                         "protl": int(float(r.get("protl") or 0)), "headings": hs, "evidence": r.get("evidence", "")})
+        except (KeyError, ValueError) as e:
+            st.warn(f"ladot_arrows.csv row {i + 2} unreadable ({e}): {dict(r)}")
+    st.check(len(rows) > 500, "over 500 LADOT arrow intersections read", len(rows))
+    return rows
+
+
+def resolve_ladot_arrows(ctx, rows, st):
+    """Each listed intersection -> the approaches with the arrow. Named headings match within 45°;
+    "k of n approaches" goes to the k biggest approaches; no heading and no count = left out."""
+    out, miss, skipped = [], 0, 0
+    for r in rows:
+        best = {}                                    # compass quadrant -> (d, A, keys); divided roads have several nodes
+        for (_, _, N) in ctx.jgrid.near(r["lat"], r["lon"], 45.0):
+            legs = ctx.legs(N)
+            if not legs or not ctx.signalized(legs[0].lat, legs[0].lon):
+                continue
+            for A in legs:
+                if not A.arr:
+                    continue
+                keys = whitelist_keys(ctx, A, legs)
+                if not keys:
+                    continue
+                q = int(((A.hin + 45.0) % 360.0) // 90.0)
+                d = dist_m(r["lat"], r["lon"], A.lat, A.lon)
+                if q not in best or d < best[q][0]:
+                    best[q] = (d, A, keys)
+        if not best:
+            miss += 1
+            continue
+        cands = list(best.values())
+        if r["headings"]:
+            pick = [c for c in cands if any(abs(turn(h, c[1].hin)) <= 45.0 for h in r["headings"])]
+        elif r["protl"] > 0:
+            cands.sort(key=lambda c: (-c[1].rank, -lanes_toward(ctx, c[1]), c[0]))
+            pick = cands[:r["protl"]]
+        else:
+            skipped += 1
+            continue
+        if not pick:
+            miss += 1
+            continue
+        for d, A, keys in pick:
+            for k in keys:
+                out.append({"N": ctx.node_of_key(k), "key": k, "src": "ladot_arrow",
+                            "why": f"LADOT protected left: {r['name']}", "d_m": round(d, 1)})
+    st.count("wl_ladot_arrow_rows", len(rows))
+    st.count("wl_ladot_arrow_matched", len(out))
+    st.count("wl_ladot_arrow_unmatched", miss)
+    st.count("wl_ladot_arrow_no_approach_named", skipped)
+    if rows and miss > 0.5 * len(rows):
+        st.warn(f"{miss} of {len(rows)} LADOT arrow intersections matched no signalized approach")
+    return out
+
+
 def pocket_moves(ctx, entries):
     """A left pocket mapped as its own one-way piece: allow the slip into it too."""
     moves = set()
@@ -813,7 +966,7 @@ def osm_rules(ctx, restrictions, st):
 # =============================================================================
 # turn masks, islands, compaction
 # =============================================================================
-def build_masks(ctx, blocked, protected, rules, st):
+def build_masks(ctx, blocked, protected, rules, st, relaxed=()):
     P = len(ctx.P_way)
     car = np.zeros(2 * P, dtype=np.uint16)
     legpos = np.full(2 * P, -1, dtype=np.int32)
@@ -855,7 +1008,10 @@ def build_masks(ctx, blocked, protected, rules, st):
             car[a] = int(car[a]) & (0xFFFF ^ (1 << i)) if kind == "no" else int(car[a]) & (1 << i)
     arrow = car.copy()
     wl = np.zeros_like(car)
+    relaxed = set(relaxed)
     for akey, bkey, _ in blocked:
+        if (akey, bkey) in relaxed:
+            continue                                  # unprotected, but fine by the Dec 14 rules
         i = int(legpos[bkey])
         if 0 <= i < 16:
             a = akey ^ 1
@@ -1121,7 +1277,8 @@ class Router:
         gr = g["egrade"].astype(np.int64).reshape(-1, 3)
         avg = np.stack([gr[:, 0], -gr[:, 0]], axis=1).reshape(-1)
         up = np.stack([gr[:, 1], gr[:, 2]], axis=1).reshape(-1)
-        fac = np.where(up >= 15, 50.0, np.where(avg >= 10, 20.0, np.where(avg >= 7, 1 / 0.3, np.where(avg >= 5, 1.25, 1.0))))
+        # mirrors hill() in ../index.html: 6% is the Spectra's limit (Dec 11); climbs past it cost heavily, never "no route"
+        fac = np.where(up >= 15, 50.0, np.where(up >= 10, 20.0, np.where(up >= 6, 6.0, np.where(avg >= 4, 1.25, 1.0))))
         self.wflat = (self.t * fac).tolist()
         self.t = self.t.tolist()
         self.up = up.tolist()
@@ -1258,11 +1415,13 @@ def selftest():
         ctx._len.clear()
         ctx.P_way, ctx.P_i0, ctx.P_i1 = array("q"), array("l"), array("l")
         ctx.signals = Grid()
+        ctx.allway = Grid()
         if signal:
             ctx.signals.add(c[0], c[1], 1)
-        for i, (arm, (hw, ow, name)) in enumerate(spec.items(), start=1):
+        for i, (arm, sp) in enumerate(spec.items(), start=1):
+            hw, ow, name = sp[:3]
             w = Way()
-            w.id, w.hw, w.oneway, w.name, w.ref, w.rb, w.tags = i, hw, ow, name, "", False, {}
+            w.id, w.hw, w.oneway, w.name, w.ref, w.rb, w.tags = i, hw, ow, name, "", False, dict(sp[3]) if len(sp) > 3 else {}
             w.refs = array("q", [1000, 2000 + i])
             w.lat = array("d", [c[0], arms[arm][0]])
             w.lon = array("d", [c[1], arms[arm][1]])
@@ -1274,25 +1433,38 @@ def selftest():
         ctx.J = {1000}
         legs = ctx.legs(1000)
         name_of = {L.key: arm for arm, L in zip(spec.keys(), legs)}
-        stats, blocked, prot = defaultdict(int), [], []
-        classify_junction(ctx, legs, ctx.signalized(c[0], c[1]), set(), set(), stats, blocked, prot)
-        return {(name_of[a], name_of[b]): k for a, b, k in blocked}
+        stats, blocked, prot, rel = defaultdict(int), [], [], []
+        classify_junction(ctx, legs, ctx.signalized(c[0], c[1]), set(), set(), stats, blocked, prot, rel)
+        return ({(name_of[a], name_of[b]): k for a, b, k in blocked},
+                {(name_of[a], name_of[b]) for a, b in rel})
 
     t = bearing(c[0], c[1], *arms["N"]), bearing(c[0], c[1], *arms["E"])
     expect(abs(t[0]) < 1 or abs(t[0] - 360) < 1, "north arm bearing ≈ 0°", t[0])
     expect(abs(t[1] - 90) < 1, "east arm bearing ≈ 90°", t[1])
     expect(turn(0, 270) < 0 < turn(0, 90), "turn(N→W) < 0 < turn(N→E)", (turn(0, 270), turn(0, 90)))
-    g = build({"N": ("residential", 0, "a"), "E": ("residential", 0, "b"),
-               "S": ("residential", 0, "a"), "W": ("residential", 0, "b")}, signal=False)
+    g, r = build({"N": ("residential", 0, "a"), "E": ("residential", 0, "b"),
+                  "S": ("residential", 0, "a"), "W": ("residential", 0, "b")}, signal=False)
     expect(g.get(("S", "W")) == "permissive", "S→W (left across oncoming) blocked as permissive", g)
     expect(("S", "E") not in g and ("S", "N") not in g, "S→E (right) and S→N (straight) open", g)
     expect(len(g) == 4, "exactly 4 blocked lefts at a plain 4-way", g)
-    g = build({"N": ("secondary", 1, "a"), "E": ("secondary", 0, "b"),
-               "S": ("secondary", -1, "a"), "W": ("secondary", 0, "b")}, signal=True)
+    expect(r == set(g), "all 4 residential lefts fine by the one-lane rule", (r, g))
+    g, r = build({"N": ("secondary", 1, "a"), "E": ("secondary", 0, "b"),
+                  "S": ("secondary", -1, "a"), "W": ("secondary", 0, "b")}, signal=True)
     expect(g.get(("S", "W")) == "geo", "one-way S→W at a signal = geo", g)
+    expect(("S", "W") in r, "geo S→W fine (nobody oncoming)", r)
     expect(("S", "E") not in g, "S→E right open", g)
-    g = build({"N": ("residential", 0, "minor"), "W": ("primary", 0, "Main"),
-               "S": ("primary", 0, "Main"), "E": ("residential", 0, "minor2")}, signal=False)
+    g, r = build({"N": ("secondary", 0, "a"), "E": ("secondary", 0, "b"),
+                  "S": ("secondary", 0, "a"), "W": ("secondary", 0, "b")}, signal=True)
+    expect(g.get(("S", "W")) == "permissive" and ("S", "W") not in r,
+           "S→W across 2 untagged secondary lanes at a signal stays blocked", (g, r))
+    g, r = build({"N": ("secondary", 0, "a", {"lanes": "3"}), "E": ("secondary", 0, "b", {"lanes": "3"}),
+                  "S": ("secondary", 0, "a", {"lanes": "3"}), "W": ("secondary", 0, "b", {"lanes": "3"})}, signal=True)
+    expect(("S", "W") in r, "S→W across one oncoming lane (lanes=3) at a signal is fine", (g, r))
+    g, r = build({"N": ("primary", 0, "a"), "E": ("residential", 0, "b"),
+                  "S": ("primary", 0, "a"), "W": ("residential", 0, "b")}, signal=False)
+    expect(("E", "S") in g and ("E", "S") not in r, "left out of a side street across a 2+2 primary stays blocked", (g, r))
+    g, r = build({"N": ("residential", 0, "minor"), "W": ("primary", 0, "Main"),
+                  "S": ("primary", 0, "Main"), "E": ("residential", 0, "minor2")}, signal=False)
     expect(("S", "W") not in g, "S→W along the main road (a bend) open", g)
     return "ok"
 
@@ -1391,13 +1563,15 @@ def stage_graph(roads, signs, hand_csv):
         restrictions = read_graph(roads, ctx, st)
         st.progress(f"read in {time.time()-t0:.0f}s")
         build_pieces(ctx, st)
-        entries = resolve_osm_lanes(ctx, st) + resolve_ladot(ctx, signs, st) + resolve_hand(ctx, read_hand(hand_csv, st), st)
+        entries = (resolve_osm_lanes(ctx, st) + resolve_ladot(ctx, signs, st)
+                   + resolve_ladot_arrows(ctx, read_ladot_arrows(os.path.join(HERE, "ladot_arrows.csv"), st), st)
+                   + resolve_hand(ctx, read_hand(hand_csv, st), st))
         wl_app = {e["key"] for e in entries}
         wl_move = pocket_moves(ctx, entries)
         st.count("wl_approaches", len(wl_app))
         st.count("wl_pocket_moves", len(wl_move))
         ctx._legs.clear()
-        stats, blocked, protected = defaultdict(int), [], []
+        stats, blocked, protected, relaxed = defaultdict(int), [], [], []
         sig_nodes = set()
         t1, n = time.time(), 0
         for N, keys in ctx.legs_at.items():
@@ -1407,7 +1581,7 @@ def stage_graph(roads, signs, hand_csv):
             sig = ctx.signalized(legs[0].lat, legs[0].lon)
             if sig:
                 sig_nodes.add(N)
-            classify_junction(ctx, legs, sig, wl_app, wl_move, stats, blocked, protected)
+            classify_junction(ctx, legs, sig, wl_app, wl_move, stats, blocked, protected, relaxed)
             n += 1
             if n % 100_000 == 0:
                 st.progress(f"classified {n} junctions, {len(blocked)} blocked, {time.time()-t1:.0f}s")
@@ -1417,8 +1591,15 @@ def stage_graph(roads, signs, hand_csv):
         st.count("blocked_share_of_leftish", round(ratio, 4))
         st.check(0.4 <= ratio <= 0.995, "40–99.5% of leftward movements blocked (a flipped sign lands near 0)",
                  f"{ratio:.3f} ({len(blocked)} of {stats['leftish']})")
+        rel = set(relaxed)
+        still = sum(1 for a, b, _ in blocked if (a, b) not in rel)
+        share = still / max(1, stats["leftish"])
+        st.count("rule_ok_lefts", len(rel))
+        st.count("rule_blocked_share_of_leftish", round(share, 4))
+        st.check(0.03 <= share <= 0.95, "3–95% of leftward movements still blocked under the one-lane rule",
+                 f"{share:.3f} ({still} of {stats['leftish']})")
         rules = osm_rules(ctx, restrictions, st)
-        car, arrow, wl = build_masks(ctx, blocked, protected, rules, st)
+        car, arrow, wl = build_masks(ctx, blocked, protected, rules, st, rel)
         keep, u, v, osm_nodes = compact(ctx, st)
         st.check(keep.sum() > 0.8 * len(keep), "over 80% of road pieces in the main network",
                  f"{int(keep.sum())} of {len(keep)}")
@@ -1431,7 +1612,7 @@ def stage_graph(roads, signs, hand_csv):
         for akey, bkey, k in blocked[:: max(1, len(blocked) // 50)][:50]:
             A = ctx.leg(akey)
             sample.append({"lat": round(A.lat, 6), "lon": round(A.lon, 6), "from": A.name,
-                           "to": ctx.ways[ctx.P_way[bkey >> 1]].name, "class": k})
+                           "to": ctx.ways[ctx.P_way[bkey >> 1]].name, "class": k, "rule_ok": (akey, bkey) in rel})
         st.keep("blocked_sample", sample)
         return ctx, car, arrow, wl, keep, u, v, osm_nodes, sig_nodes, feats, sample, dict(st.counts)
 

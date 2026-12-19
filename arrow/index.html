@@ -310,7 +310,9 @@ function build(buf, turn, vmax){
   return g;
 }
 
-function hill(up, avg){ return up >= 15 ? 50 : avg >= 10 ? 20 : avg >= 7 ? 1 / 0.3 : avg >= 5 ? 1.25 : 1; }
+// 6% is the most the Spectra climbs (Dec 11). Past it a street costs 6× its time, 20× past 10%, 50× past 15%:
+// heavy, never "no route". build.py Router mirrors this.
+function hill(up, avg){ return up >= 15 ? 50 : up >= 10 ? 20 : up >= 6 ? 6 : avg >= 4 ? 1.25 : 1; }
 
 function brg(la1, lo1, la2, lo2){            // degrees clockwise from north, as build.py bearing()
   const k = Math.cos((la1 + la2) * 0.5e-6 * RAD);
@@ -445,6 +447,7 @@ function search(S, T, profile){
   const g = P, EU = g.eu, EV = g.ev, LAT = g.lat, LON = g.lon, NF = g.nflag, EF = g.eflag;
   const AST = g.AST, ADJ = g.ADJ, DEP = g.DEP, ARR = g.ARR, SEEN = g.SEEN, G = g.G, PAR = g.PAR;
   const M = profile === 'car' ? g.mcar : g.marr, W = profile === 'arrow_flat' ? g.WF : g.WT;
+  const MC = profile === 'car' ? null : g.mcar;      // any legal move: allowed only as the last turn onto the destination street
   const TS = g.TURN.signal, TR = g.TURN.right, TL = g.TURN.left, TU = g.TURN.uturn;
   const st = ++g.stamp;
   const tla = T.la6, tlo = T.lo6, kx = MX * Math.cos(tla * 1e-6 * RAD), hs = 0.98 / g.VMAX;
@@ -469,12 +472,14 @@ function search(S, T, profile){
     const e = de >> 1, n = (de & 1) ? EU[e] : EV[e], gc = G[de];
     if (key > gc + h(n) + 1e-6) continue;              // a stale heap entry
     if (++pops > POP_CAP) break;
-    const m = M[de];
-    if (m === 0) continue;
+    const m = M[de], mc = MC ? MC[de] : m;
+    if (mc === 0) continue;
     const a0 = AST[n], dg = Math.min(16, AST[n + 1] - a0), sig = (NF[n] & 1) ? TS : 0, ain = ARR[de];
     for (let i = 0; i < dg; i++){
-      if (((m >> i) & 1) === 0) continue;
+      const open = ((m >> i) & 1) !== 0;
+      if (!open && ((mc >> i) & 1) === 0) continue;
       const b = ADJ[a0 + i], eb = b >> 1, db = b & 1;
+      if (!open && eb !== eT) continue;
       if ((EF[eb] & (db ? 2 : 1)) === 0) continue;
       let c = gc + sig;
       if (eb === e) c += TU;
@@ -483,6 +488,7 @@ function search(S, T, profile){
         const ct = c + W[b] * (db ? 1 - T.f : T.f) + (owT ? 0 : curb(T.side, db));
         if (ct < best){ best = ct; bPrev = de; bDE = b; }
       }
+      if (!open) continue;                              // the last-turn exception never leads anywhere else
       const ng = c + W[b];
       if (SEEN[b] !== st || ng < G[b]){
         SEEN[b] = st; G[b] = ng; PAR[b] = de;
@@ -551,7 +557,8 @@ function describe(r, S, T){
       let pos = -1;
       for (let k = 0; k < dg; k++) if (g.ADJ[a0 + k] === de){ pos = k; break; }
       const bit = pos >= 0 && pos < 16 ? 1 << pos : 0;
-      const blocked = bit !== 0 && (g.mcar[a] & bit) !== 0 && (g.marr[a] & bit) === 0;   // allowed for cars, not for arrow
+      const last = i === des.length - 1;               // the turn onto the destination street is always fine (Dec 11)
+      const blocked = !last && bit !== 0 && (g.mcar[a] & bit) !== 0 && (g.marr[a] & bit) === 0;   // allowed for cars, not for arrow
       if (blocked) unprot++;
       if (kind !== 'straight') turns.push({ci: coords.length - 1, kind, deg: Math.round(d), wl: bit !== 0 && (g.mwl[a] & bit) !== 0,
         unprot: blocked, sig: (g.nflag[n] & 1) === 1, lat: g.lat[n] / 1e6, lon: g.lon[n] / 1e6});
@@ -603,7 +610,7 @@ function routeReq(o, d, profile){
 /* =====================================================================
    SLOT 1 — APP: identity
    ===================================================================== */
-const BUILD = 'build 8';
+const BUILD = 'build 9';
 const APP = {
   key: 'arrow',
   name: 'arrow',
@@ -673,7 +680,7 @@ function dumpJSON(){
   try { base = JSON.parse(localStorage.getItem(APP.key+'-base')||'null'); last = JSON.parse(localStorage.getItem(APP.key+'-lastfail')||'null'); } catch(_){}
   const de = DATA.err;
   return JSON.stringify({app:APP.key, build:BUILD, runtime:'js', at:new Date().toISOString(), env:ENV,
-    cfg:{look:cfg.look||'system', flat:!!cfg.flat, recents:(cfg.recents||[]).length, mapbox:cfg.mapbox ? 'set' : 'none', engine:ENGINE},
+    cfg:{look:cfg.look||'system', flat:cfg.flat !== false, recents:(cfg.recents||[]).length, mapbox:cfg.mapbox ? 'set' : 'none', engine:ENGINE},
     data:{state:DATA.state, meta:DATA.meta, got:DATA.got, total:DATA.total, updating:DATA.updating,
       err:de ? {stage:de.stage||null, message:de.message, code:de.code||null, evidence:de.evidence||null} : null},
     state:{origin:S.origin, dest:S.dest, picking:S.picking, searching:S.searching, here:S.here ? {acc:S.here.acc, age_s:Math.round((Date.now()-S.here.at)/1000)} : null,
@@ -731,7 +738,7 @@ const S = {
   here: null,            // live GPS fix
   origin: okPlace(cfg.origin),   // null = the phone's location; a chosen start is kept on this phone
   dest: null,
-  flat: !!cfg.flat,
+  flat: cfg.flat !== false,      // avoid hills: on unless switched off on this phone
   route: null, busy: false, busyMsg: '', err: null,
 };
 if (cfg.server){ delete cfg.server; saveCfg(); log('cfg', 'dropped the build 1 server address: routes are worked out on this phone now'); }
@@ -1522,6 +1529,7 @@ function cardHTML(){
     + `<div class="facts">${tm ? `${mi(R.km)} · ` : ''}${L ? `${L} left${L>1?'s':''}, on a green arrow` : 'No lefts across traffic'} · steepest climb ${R.climb}%</div>`
     + usual + hills
     + `<a class="go" id="goApple" href="${esc(R.url)}">${ICON.car}<span>Open in Apple Maps</span></a>`
+    + `<button class="sec wide" data-act="share" style="margin-top:8px">Send to a phone</button>`
     + `<div class="note">${tm ? 'Times are with traffic right now, from Mapbox. ' : ''}${P ? `Apple Maps gets ${P} stop${P===1?'':'s'}, only where the usual way would leave this route.` : 'Apple Maps gets just the destination.'}</div>`;
 }
 function renderCard(){
@@ -1547,7 +1555,41 @@ function act(a){
     return;
   }
   if (a === 'loc' || a === 'locretry'){ askLocation(); return; }
+  if (a === 'share'){ shareRoute(); return; }
   if (a === 'reload'){ reloadApp(); return; }
+}
+
+// The Apple Maps link, through the share sheet (Messages, AirDrop) or, without one, the clipboard.
+async function shareRoute(){
+  const R = S.route;
+  if (!R || !S.dest) return;
+  const title = `To ${S.dest.name}, no unprotected lefts`;
+  log('share', {pins:R.pins.length, urlLen:R.url.length, sheet:!!navigator.share});
+  if (navigator.share){
+    try { await navigator.share({title, url:R.url}); log('share', 'sent'); return; }
+    catch(e){ if (e.name === 'AbortError'){ log('share', 'closed'); return; } log('share', `FAIL expected the share sheet, got ${e.name}: ${e.message}`); }
+  }
+  try { await navigator.clipboard.writeText(R.url); toast('Apple Maps link copied'); log('share', 'copied'); }
+  catch(e){ log('share', `FAIL expected a copied link, got ${e.name}: ${e.message}`); toast('Couldn’t share or copy the link', 'bad'); }
+}
+
+// A trip handed over by the Start / End page (go/): …/arrow/#trip=<JSON {o, d, flat}>, o null = My Location.
+function takeTrip(){
+  const m = location.hash.match(/(?:^#|&)trip=([^&]+)/);
+  if (!m) return;
+  history.replaceState(null, '', location.pathname + location.search);
+  let t = null;
+  try { t = JSON.parse(decodeURIComponent(m[1])); } catch(e){ log('trip', `FAIL expected JSON in the link, got ${m[1].slice(0, 160)} (${e.message})`); }
+  const place = p => p && isFinite(+p.lat) && isFinite(+p.lon) && typeof p.name === 'string'
+    ? {lat:+p.lat, lon:+p.lon, name:p.name.slice(0, 120), sub:String(p.sub || '').slice(0, 160)} : null;
+  const d = t && place(t.d), o = t && t.o != null ? place(t.o) : null;
+  if (!d || (t.o != null && !o)){ log('trip', {fail:'expected {o: place or null, d: place}', got:t}); toast('That link had no trip in it', 'bad'); return; }
+  S.origin = o;                                    // this trip only: a typed start is never saved as the phone's start
+  if (typeof t.flat === 'boolean'){ S.flat = cfg.flat = t.flat; saveCfg(); }
+  S.dest = d;
+  log('trip', {from:o ? o.name : 'My Location', to:d.name, flat:S.flat});
+  drawRoute();
+  plan();
 }
 
 /* ---- voice: the iPhone's own text-to-speech (Siri's voice is off-limits to apps), best English voice
@@ -1963,6 +2005,7 @@ renderDrop();
 renderCard();
 renderData();
 loadData();
+takeTrip();
 requestAnimationFrame(envViewport);
 window.addEventListener('focus', ()=>scrollTo(0, 0));
 try { const u = localStorage.getItem(APP.key + '-updated'); if (u){ localStorage.removeItem(APP.key + '-updated'); if (u === String(buildNo(BUILD))) setTimeout(()=>toast(`Updated to ${BUILD}`), 900); } } catch(_){}

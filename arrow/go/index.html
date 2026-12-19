@@ -1,0 +1,283 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="theme-color" content="#000000">
+<link rel="apple-touch-icon" href="../icons/icon-180.png">
+<title>arrow · Start and End</title>
+<style>
+/* Start / End for arrow: two addresses in, then the map app (../) works out a route with no unprotected
+   lefts and no steep climbs and hands it to Apple Maps. This page only finds the two places. */
+:root{
+  --bg:#000; --surface:#1c1c1e; --fg:#f2f2f7; --muted:#8e8e93; --line:rgba(84,84,88,.55); --field:rgba(118,118,128,.24);
+  --blue:#0a84ff; --green:#30d158; --red:#ff453a; --font:-apple-system,system-ui,sans-serif; --mono:ui-monospace,Menlo,monospace;
+  color-scheme:dark;
+}
+@media (prefers-color-scheme: light){:root{
+  --bg:#f2f2f7; --surface:#fff; --fg:#000; --muted:#6c6c70; --line:rgba(60,60,67,.18); --field:rgba(118,118,128,.12);
+  --blue:#007aff; --green:#34c759; --red:#ff3b30; color-scheme:light;
+}}
+*{box-sizing:border-box}
+html,body{margin:0;min-height:100%;background:var(--bg);color:var(--fg);font:17px/1.35 var(--font);-webkit-text-size-adjust:100%;-webkit-font-smoothing:antialiased}
+button{font:inherit;color:inherit;background:none;border:0;padding:0;cursor:pointer;-webkit-tap-highlight-color:transparent}
+main{max-width:520px;margin:0 auto;padding:calc(env(safe-area-inset-top) + 28px) 18px calc(env(safe-area-inset-bottom) + 28px)}
+h1{font-size:34px;font-weight:800;letter-spacing:-.02em;margin:0 0 4px}
+.lede{color:var(--muted);margin:0 0 22px;font-size:15px}
+.box{background:var(--surface);border-radius:14px;position:relative}
+.row{display:flex;align-items:center;gap:12px;padding:0 14px;min-height:56px}
+.row + .row{border-top:1px solid var(--line)}
+.dot{width:12px;height:12px;border-radius:50%;flex:none}
+.dot.a{background:var(--muted);box-shadow:0 0 0 3px rgba(142,142,147,.25)}
+.dot.b{background:var(--red);box-shadow:0 0 0 3px rgba(255,69,58,.25)}
+.row label{width:46px;color:var(--muted);font-size:15px;flex:none}
+.row input{flex:1;min-width:0;border:0;outline:0;background:none;color:var(--fg);font:inherit;font-weight:600;padding:16px 0}
+.row input::placeholder{color:var(--muted);font-weight:400}
+.row .x{width:28px;height:28px;border-radius:50%;background:var(--field);color:var(--muted);font-size:15px;line-height:28px;text-align:center;flex:none}
+.swap{position:absolute;right:52px;top:44px;width:30px;height:30px;border-radius:50%;background:var(--field);color:var(--blue);font-size:16px;z-index:2}
+.drop{background:var(--surface);border-radius:14px;margin-top:8px;overflow:hidden}
+.drop[hidden]{display:none}
+.opt{display:flex;flex-direction:column;align-items:flex-start;width:100%;text-align:left;padding:11px 14px;min-height:52px}
+.opt + .opt{border-top:1px solid var(--line)}
+.opt b{font-weight:600}.opt i{font-style:normal;color:var(--muted);font-size:14px}
+.opt.here b{color:var(--blue)}
+.msg{padding:14px;color:var(--muted);font-size:15px}.msg.bad{color:var(--red)}
+.hills{display:flex;align-items:center;justify-content:space-between;background:var(--surface);border-radius:14px;padding:0 14px;min-height:52px;margin-top:14px}
+.switch{position:relative;width:51px;height:31px;flex:none}.switch input{opacity:0;width:0;height:0}
+.switch span{position:absolute;inset:0;border-radius:31px;background:var(--field);transition:background .2s}
+.switch span::after{content:"";position:absolute;left:2px;top:2px;width:27px;height:27px;border-radius:50%;background:#fff;box-shadow:0 2px 4px rgba(0,0,0,.25);transition:transform .2s}
+.switch input:checked + span{background:var(--green)}.switch input:checked + span::after{transform:translateX(20px)}
+.go{display:flex;align-items:center;justify-content:center;width:100%;min-height:54px;margin-top:18px;border-radius:14px;background:var(--blue);color:#fff;font-weight:700;font-size:18px}
+.go:disabled{opacity:.4}
+.note{color:var(--muted);font-size:13px;margin:12px 4px 0}
+.err{color:var(--red);font-size:15px;margin:12px 4px 0}
+details{margin-top:28px;color:var(--muted);font-size:13px}
+summary{cursor:pointer}
+pre{font:11px/1.4 var(--mono);white-space:pre-wrap;word-break:break-all;background:var(--surface);border-radius:10px;padding:10px;max-height:320px;overflow:auto;-webkit-user-select:text;user-select:text}
+.sm{color:var(--blue);font-size:13px;margin-top:6px}
+</style>
+</head>
+<body>
+<main>
+  <h1>Where to?</h1>
+  <p class="lede">Type where you’re starting and where you’re going. arrow finds a way with no unprotected lefts and no steep hills, then hands it to Apple Maps.</p>
+
+  <div class="box">
+    <div class="row"><i class="dot a"></i><label for="fa">Start</label><input id="fa" type="search" enterkeyhint="next" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false" placeholder="My Location"><button class="x" id="xa" aria-label="Clear start" hidden>✕</button></div>
+    <div class="row"><i class="dot b"></i><label for="fb">End</label><input id="fb" type="search" enterkeyhint="search" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false" placeholder="Address or place"><button class="x" id="xb" aria-label="Clear end" hidden>✕</button></div>
+    <button class="swap" id="swap" aria-label="Swap start and end">⇅</button>
+  </div>
+  <div class="drop" id="drop" hidden></div>
+
+  <div class="hills"><span>Avoid hills</span><label class="switch"><input type="checkbox" id="flat" checked><span></span></label></div>
+
+  <button class="go" id="go" disabled>Find the route</button>
+  <div class="err" id="err" hidden></div>
+  <p class="note">The route opens on the map with an <b>Open in Apple Maps</b> button and a <b>Send to a phone</b> button. LA County only.</p>
+
+  <details id="diag"><summary>Details for fixing problems</summary>
+    <pre id="log"></pre>
+    <button class="sm" id="copylog">Copy details</button>
+  </details>
+</main>
+<script>
+'use strict';
+/* Diagnostics always on: every stage logs what went in, what came out, counts and time; the last 200 lines
+   stay on this device (localStorage arrow-go-log) so a broken run can be read back after the fact. */
+const BUILD = 'go 1';
+const CONF = {
+  photon: 'https://photon.komoot.io/api/',
+  nominatim: 'https://nominatim.openstreetmap.org/search',
+  bbox: [-118.96, 33.70, -117.64, 34.83],       // LA County: what arrow's road map covers (build.py BBOX)
+  center: [34.06, -118.33],
+  app: '../',                                   // the map app, which routes and hands off to Apple Maps
+};
+const LOGKEY = 'arrow-go-log', LINES = [];
+try { LINES.push(...JSON.parse(localStorage.getItem(LOGKEY) || '[]').slice(-150)); } catch(_){}
+function log(stage, data){
+  const line = `${new Date().toISOString().slice(11, 23)} ${stage} ${typeof data === 'string' ? data : JSON.stringify(data)}`;
+  LINES.push(line); if (LINES.length > 200) LINES.splice(0, LINES.length - 200);
+  try { localStorage.setItem(LOGKEY, JSON.stringify(LINES)); } catch(_){}
+  const el = document.getElementById('log'); if (el) el.textContent = LINES.join('\n');
+  (/FAIL/.test(line) ? console.error : console.log)(line);
+}
+class StageError extends Error {
+  constructor(stage, expected, got, dump){ super(`${stage}: expected ${expected}, got ${got}`); this.stage = stage; this.dump = dump; }
+}
+function fail(stage, expected, got, dump){ throw new StageError(stage, expected, got, dump); }
+async function stage(name, fn, summarize){
+  const t0 = performance.now();
+  try {
+    const out = await fn();
+    log(name, {ok:true, ms:Math.round(performance.now() - t0), ...(summarize ? summarize(out) : {})});
+    return out;
+  } catch(e){
+    log(name, `FAIL ${e.message}${e.dump ? ' · ' + JSON.stringify(e.dump).slice(0, 600) : ''} (${Math.round(performance.now() - t0)} ms)`);
+    throw e;
+  }
+}
+async function fetchT(u, ms){
+  const c = new AbortController(), t = setTimeout(()=>c.abort(), ms);
+  try { return await fetch(u, {signal:c.signal}); }
+  catch(e){ fail('fetch', `an answer from ${new URL(u).host} within ${ms} ms`, e.name === 'AbortError' ? 'nothing' : `${e.name}: ${e.message}`); }
+  finally { clearTimeout(t); }
+}
+const esc = s => String(s).replace(/[&<>"']/g, c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const sleep = ms => new Promise(r=>setTimeout(r, ms));
+
+/* ---- place search: Photon, then Nominatim once the typing stops ---- */
+function photonPlace(f){
+  const p = f.properties || {}, [lon, lat] = f.geometry.coordinates;
+  const street = [p.housenumber, p.street].filter(Boolean).join(' ');
+  const name = p.name || street || p.city || 'Place';
+  const sub = [p.name && street ? street : '', p.city || p.district || p.county, p.state].filter(Boolean).join(', ');
+  return {lat, lon, name, sub};
+}
+async function photon(q){
+  const u = `${CONF.photon}?q=${encodeURIComponent(q)}&limit=7&lang=en&lat=${CONF.center[0]}&lon=${CONF.center[1]}&bbox=${CONF.bbox.join(',')}`;
+  const r = await fetchT(u, 8000);
+  if (!r.ok) fail('search', 'HTTP 200 from Photon', `HTTP ${r.status}`, {url:u});
+  const j = await r.json().catch(()=>null);
+  if (!j || !Array.isArray(j.features)) fail('search', 'GeoJSON features from Photon', JSON.stringify(j).slice(0, 160), {url:u});
+  return j.features.filter(f=>f.geometry && Array.isArray(f.geometry.coordinates)).map(photonPlace).filter(inCounty);
+}
+async function nominatim(q){
+  const [w, s, e, n] = CONF.bbox;
+  const u = `${CONF.nominatim}?format=jsonv2&limit=6&bounded=1&viewbox=${w},${n},${e},${s}&q=${encodeURIComponent(q)}`;
+  const r = await fetchT(u, 8000);
+  if (!r.ok) fail('search.fallback', 'HTTP 200 from Nominatim', `HTTP ${r.status}`, {url:u});
+  const j = await r.json().catch(()=>null);
+  if (!Array.isArray(j)) fail('search.fallback', 'a JSON list from Nominatim', typeof j, {url:u});
+  return j.map(x=>{ const parts = String(x.display_name || '').split(','); return {lat:+x.lat, lon:+x.lon, name:x.name || parts[0], sub:parts.slice(1, 3).join(',').trim()}; }).filter(inCounty);
+}
+function inCounty(p){ const [w, s, e, n] = CONF.bbox; return isFinite(p.lat) && isFinite(p.lon) && p.lon >= w && p.lon <= e && p.lat >= s && p.lat <= n; }
+
+/* ---- state ---- */
+const S = {
+  a: {here:true, name:'My Location'},   // start; My Location = the phone's GPS, read by the map app
+  b: null,                               // end
+  field: null, results: [], q: '', done: '', err: null,
+};
+const RECENT_KEY = 'arrow-go-recents';
+function recents(){ try { return (JSON.parse(localStorage.getItem(RECENT_KEY) || '[]')).filter(p=>p && inCounty(p)).slice(0, 6); } catch(_){ return []; } }
+function remember(p){
+  if (!p || p.here) return;
+  const list = [p, ...recents().filter(r=>Math.abs(r.lat - p.lat) > 1e-5 || Math.abs(r.lon - p.lon) > 1e-5)].slice(0, 6);
+  try { localStorage.setItem(RECENT_KEY, JSON.stringify(list)); } catch(e){ log('recents', 'FAIL write: ' + e.message); }
+}
+
+const FA = document.getElementById('fa'), FB = document.getElementById('fb'), DROP = document.getElementById('drop');
+const GO = document.getElementById('go'), ERR = document.getElementById('err');
+function input(which){ return which === 'a' ? FA : FB; }
+function sync(){
+  FA.value = S.a ? (S.a.here ? '' : S.a.name) : FA.value;
+  FB.value = S.b ? S.b.name : FB.value;
+  document.getElementById('xa').hidden = !(S.a && !S.a.here) && !FA.value;
+  document.getElementById('xb').hidden = !S.b && !FB.value;
+  GO.disabled = !S.b && !FB.value.trim();
+}
+
+function renderDrop(){
+  if (!S.field){ DROP.hidden = true; DROP.innerHTML = ''; return; }
+  const q = S.q.trim(), rows = [];
+  if (S.field === 'a') rows.push({here:true, name:'My Location', sub:'where the phone is'});
+  let head = '';
+  if (q) rows.push(...S.results);
+  else { const r = recents(); if (r.length){ head = '<div class="msg">Recent</div>'; rows.push(...r); } }
+  const lead = S.field === 'a' ? 1 : 0;
+  const waiting = q && S.done !== q && !S.err, none = q && S.done === q && !S.results.length && !S.err;
+  const opt = (p, i)=>`<button class="opt${p.here ? ' here' : ''}" data-i="${i}"><b>${esc(p.name)}</b>${p.sub ? `<i>${esc(p.sub)}</i>` : ''}</button>`;
+  DROP.innerHTML = rows.slice(0, lead).map(opt).join('') + head + rows.slice(lead).map((p, i)=>opt(p, i + lead)).join('')
+    + (S.err ? `<div class="msg bad">${esc(S.err)}</div>` : '')
+    + (waiting ? '<div class="msg">Searching…</div>' : '')
+    + (none ? '<div class="msg">Nothing by that name in LA County</div>' : '');
+  DROP.hidden = !DROP.innerHTML;
+  DROP.querySelectorAll('.opt').forEach(b=>b.addEventListener('pointerdown', ev=>{ ev.preventDefault(); choose(rows[+b.dataset.i]); }));
+}
+function choose(p){
+  const f = S.field;
+  if (!f || !p) return;
+  S[f] = p.here ? {here:true, name:'My Location'} : {lat:p.lat, lon:p.lon, name:p.name, sub:p.sub || ''};
+  log('pick', {field:f === 'a' ? 'start' : 'end', name:S[f].name, lat:p.lat, lon:p.lon});
+  remember(S[f]);
+  S.field = null; S.q = ''; S.results = []; S.done = ''; S.err = null;
+  input(f).blur(); sync(); renderDrop(); hideErr();
+  if (f === 'a' && !S.b) FB.focus();
+}
+
+let SEQ = 0, TIMER = null;
+function onType(which){
+  const el = input(which);
+  S.field = which; S.q = el.value; S.results = []; S.done = ''; S.err = null;
+  S[which] = null;                                   // typing replaces whatever was picked
+  sync(); renderDrop(); clearTimeout(TIMER);
+  if (S.q.trim()) TIMER = setTimeout(()=>runSearch(S.q), 280);
+}
+async function runSearch(q){
+  const my = ++SEQ;
+  try {
+    const res = await stage('search', ()=>photon(q), r=>({q, n:r.length}));
+    if (my !== SEQ) return; S.results = res;
+  } catch(e){
+    await sleep(700); if (my !== SEQ) return;        // Nominatim forbids type-ahead: once, after the typing stops
+    try { const res = await stage('search.fallback', ()=>nominatim(q), r=>({q, n:r.length})); if (my !== SEQ) return; S.results = res; }
+    catch(e2){ if (my !== SEQ) return; S.results = []; S.err = 'Search isn’t answering right now. Try again in a moment.'; }
+  }
+  S.done = q.trim(); renderDrop();
+}
+
+function showErr(t){ ERR.textContent = t; ERR.hidden = false; }
+function hideErr(){ ERR.hidden = true; }
+
+/* ---- hand-off: ../#trip=<JSON {o, d, flat}>, read by takeTrip() in the map app ---- */
+function go(){
+  try {
+    if (!S.b) fail('go', 'an end picked from the list', FB.value ? `“${FB.value}” typed but not picked` : 'nothing');
+    if (!S.a) fail('go', 'a start picked from the list, or My Location', FA.value ? `“${FA.value}” typed but not picked` : 'nothing');
+    for (const [k, p] of [['start', S.a], ['end', S.b]]){
+      if (p.here) continue;
+      if (!inCounty(p)) fail('go', `the ${k} inside LA County`, `${p.lat},${p.lon}`);
+    }
+    const strip = p => p.here ? null : {lat:+p.lat.toFixed(6), lon:+p.lon.toFixed(6), name:p.name, sub:p.sub || ''};
+    const trip = {o:strip(S.a), d:strip(S.b), flat:document.getElementById('flat').checked};
+    const url = `${CONF.app}#trip=${encodeURIComponent(JSON.stringify(trip))}`;
+    log('go', {from:S.a.name, to:S.b.name, flat:trip.flat, urlLen:url.length});
+    location.href = url;
+  } catch(e){
+    log('go', `FAIL ${e.message}`);
+    showErr(e.message.includes('typed but not picked') ? 'Pick the place from the list under the box, so arrow knows exactly where it is.' : e.message);
+  }
+}
+
+/* ---- wiring ---- */
+for (const w of ['a', 'b']){
+  const el = input(w);
+  el.addEventListener('input', ()=>onType(w));
+  el.addEventListener('focus', ()=>{ S.field = w; S.q = el.value; S.done = ''; S.results = []; renderDrop(); if (S.q.trim() && !S[w]) runSearch(S.q); });
+  el.addEventListener('blur', ()=>setTimeout(()=>{
+    if (document.activeElement === el) return;
+    if (w === 'a' && !S.a && !FA.value.trim()) S.a = {here:true, name:'My Location'};   // left empty: back to My Location
+    if (S.field === w){ S.field = null; renderDrop(); }
+    sync();
+  }, 150));
+  el.addEventListener('keydown', ev=>{ if (ev.key === 'Enter'){ ev.preventDefault(); if (S.results.length && S.field) choose(S.results[0]); else if (S.a && S.b) go(); } });
+}
+document.getElementById('xa').onclick = ()=>{ S.a = {here:true, name:'My Location'}; FA.value = ''; sync(); log('clear', 'start → My Location'); };
+document.getElementById('xb').onclick = ()=>{ S.b = null; FB.value = ''; sync(); FB.focus(); };
+document.getElementById('swap').onclick = ()=>{
+  if (!S.b){ showErr('Pick an end first.'); return; }
+  const a = S.a, b = S.b;
+  S.a = b; S.b = a && a.here ? null : a; FA.value = ''; FB.value = '';
+  log('swap', {start:S.a.name, end:S.b ? S.b.name : null});
+  sync(); if (!S.b) showErr('My Location can only be the start. Pick an end.');
+};
+GO.onclick = go;
+document.getElementById('copylog').onclick = ()=>navigator.clipboard.writeText(`arrow ${BUILD}\n${navigator.userAgent}\n${LINES.join('\n')}`)
+  .then(()=>log('copy', 'details copied'), e=>log('copy', 'FAIL ' + e.message));
+log('boot', `${BUILD} · ${navigator.userAgent.slice(0, 120)}`);
+sync();
+</script>
+</body>
+</html>
