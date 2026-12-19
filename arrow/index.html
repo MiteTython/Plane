@@ -213,6 +213,57 @@ input[type=range]::-webkit-slider-thumb{transition:transform .15s var(--spring)}
 html.looking,html.looking *{transition:background-color .3s ease,color .3s ease,border-color .3s ease,fill .3s ease,stroke .3s ease,box-shadow .3s ease!important}
 /* closing a sheet (closeSheet) */
 @keyframes sheetdown{to{transform:translateY(100%)}}@keyframes scrimout{to{opacity:0}}@keyframes scrimin{from{opacity:0}}
+/* build 10: stops, picker, hills dial, Drive */
+.trow .ico.fav{background:var(--blue)}
+.mk-stop{width:22px;height:22px;border-radius:50%;background:var(--amber);color:#000;font:800 12px/22px var(--font);text-align:center;border:2px solid #fff;box-shadow:0 1px 4px rgba(0,0,0,.35)}
+#card{max-height:78dvh;overflow-y:auto;-webkit-overflow-scrolling:touch}
+.stops{margin-top:2px}
+.stoprow{display:flex;align-items:center;gap:10px;min-height:40px;border-top:1px solid var(--line)}
+.stoprow .sn{width:22px;height:22px;border-radius:50%;background:var(--amber);color:#000;font-weight:800;font-size:12px;display:flex;align-items:center;justify-content:center;flex:none}
+.stoprow .sv{flex:1;min-width:0;font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.stoprow .rm{width:28px;height:28px;border-radius:50%;background:var(--field);color:var(--muted);display:flex;align-items:center;justify-content:center}
+.addstop{display:block;width:100%;text-align:left;min-height:40px;border-top:1px solid var(--line);color:var(--blue);font-weight:600;font-size:15px}
+.alts{display:flex;flex-direction:column;gap:6px;margin:8px 0 2px}
+.alt{display:flex;align-items:center;gap:12px;width:100%;text-align:left;padding:10px 12px;border-radius:12px;background:var(--field);border:2px solid transparent}
+.alt.on{border-color:var(--blue);background:color-mix(in srgb,var(--blue) 14%,transparent)}
+.alt .am{display:flex;flex-direction:column;min-width:74px}
+.alt .am b{font-size:20px;font-weight:700;font-variant-numeric:tabular-nums}
+.alt .am i,.alt .al i{font-style:normal;color:var(--muted);font-size:13px}
+.alt .al{display:flex;flex-direction:column;min-width:0}
+.alt .al b{font-size:15px;font-weight:600}
+.alt.risky .al i{color:var(--amber)}
+.hillrow{width:100%;text-align:left}
+.hillrow .hv{color:var(--muted);font-size:15px}
+.btn2{display:flex;gap:8px;margin-top:6px}
+.btn2 .go{margin-top:0;flex:1}
+.drive{flex:1;display:flex;align-items:center;justify-content:center;gap:8px;background:var(--blue);color:#fff;font-weight:700;font-size:17px;border-radius:12px;min-height:52px}
+.hillg{display:flex;flex-direction:column;align-items:center;padding:12px 14px 14px}
+.hname{font-size:22px;font-weight:700;margin-top:4px}
+.hline{color:var(--muted);font-size:15px;text-align:center;margin:4px 0 12px;min-height:40px}
+#hrange{width:100%;accent-color:#ff9f0a}
+.hends{display:flex;justify-content:space-between;width:100%;color:var(--muted);font-size:12px;margin-top:4px}
+/* Drive */
+#app.driving #top,#app.driving #card{display:none!important}
+#drive{position:absolute;inset:0;z-index:30;pointer-events:none}
+#drive[hidden]{display:none}
+#drive > *{pointer-events:auto}
+.dtop{position:absolute;left:10px;right:10px;top:calc(var(--sat) + 8px);display:flex;align-items:center;gap:14px;padding:14px 16px;border-radius:18px;background:#1c1c1e;color:#fff;box-shadow:0 8px 24px rgba(0,0,0,.4)}
+.dico{flex:none;color:#fff}.dico.arrowl{color:var(--green)}
+.dtx{display:flex;flex-direction:column;min-width:0}
+.dtx b{font-size:34px;font-weight:800;letter-spacing:-.02em;font-variant-numeric:tabular-nums;line-height:1.05}
+.dtx span{font-size:20px;font-weight:600;line-height:1.2}
+.dtx i{font-style:normal;font-size:14px;color:#aeaeb2;margin-top:3px}
+.dmsg{position:absolute;left:50%;transform:translateX(-50%);top:calc(var(--sat) + 140px);background:#1c1c1e;color:#fff;border-radius:12px;padding:8px 14px;font-weight:600;font-size:15px}
+.dundo{position:absolute;left:10px;right:10px;bottom:calc(var(--sab) + 196px);display:flex;align-items:center;justify-content:space-between;background:#1c1c1e;color:#fff;border-radius:14px;padding:10px 14px;font-weight:600}
+.dundo button{color:#ffd60a;font-weight:700}
+.unprot{position:absolute;left:10px;right:10px;bottom:calc(var(--sab) + 96px);height:92px;border-radius:20px;background:#ffb000;color:#000;font-size:24px;font-weight:800;letter-spacing:-.01em;box-shadow:0 8px 24px rgba(0,0,0,.35)}
+.unprot:active{transform:scale(.98)}
+.dbot{position:absolute;left:0;right:0;bottom:0;display:flex;align-items:center;justify-content:space-between;padding:12px 16px calc(12px + var(--sab));background:var(--panel);-webkit-backdrop-filter:saturate(180%) blur(22px);backdrop-filter:saturate(180%) blur(22px);box-shadow:0 -1px 0 var(--line)}
+.deta{display:flex;flex-direction:column}
+.deta b{font-size:24px;font-weight:800;font-variant-numeric:tabular-nums}
+.deta span{color:var(--muted);font-size:14px}
+.dend{background:var(--red);color:#fff;font-weight:700;border-radius:12px;min-height:48px;padding:0 22px;font-size:17px}
+
 /* off switch — keep last */
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}.lfoot .anim,.canim{clip-path:none}.canim2,.lfoot .pl,.heat .hc{opacity:1;transform:none}.lfoot .brk{transform:none}}
 </style>
@@ -231,6 +282,7 @@ html.looking,html.looking *{transition:background-color .3s ease,color .3s ease,
     <div id="drop" class="glass" hidden></div>
   </div>
   <div id="card" class="glass" hidden></div>
+  <div id="drive" hidden></div>
   <div id="sheets"></div>
   <div id="toasts"></div>
 </div>
@@ -260,13 +312,22 @@ self.onmessage = ev => {
   const m = ev.data || {}, t0 = performance.now();
   try {
     if (m.type === 'load'){
+      if (m.hill >= 1 && m.hill <= 20) HILL = m.hill;
       const g = build(m.buf, m.turn, m.vmax);
       P = g;
       self.postMessage({id: m.id, ok: true, nodes: g.N, edges: g.E, geom: g.G, snapEdges: g.snapEdges, ms: Math.round(performance.now() - t0)});
       return;
     }
+    if (m.type === 'hill'){
+      if (!(m.pct >= 1 && m.pct <= 20)) throw new RErr('crash', 'a hill limit of 1–20%', String(m.pct));
+      HILL = m.pct;
+      if (P) reHill(P);
+      self.postMessage({id: m.id, ok: true, pct: HILL, ms: Math.round(performance.now() - t0)});
+      return;
+    }
     if (m.type === 'route'){
       if (!P) throw new RErr('nograph', 'the LA roads loaded in the router', 'nothing loaded');
+      BAN = Array.isArray(m.ban) && m.ban.length ? new Set(m.ban.map(x => x[0] * 2097152 + x[1])) : null;
       const route = routeReq(m.o, m.d, m.profile);
       route.ms = Math.round(performance.now() - t0);
       self.postMessage({id: m.id, ok: true, route});
@@ -312,7 +373,13 @@ function build(buf, turn, vmax){
 
 // 6% is the most the Spectra climbs (Dec 11). Past it a street costs 6× its time, 20× past 10%, 50× past 15%:
 // heavy, never "no route". build.py Router mirrors this.
-function hill(up, avg){ return up >= 15 ? 50 : up >= 10 ? 20 : up >= 6 ? 6 : avg >= 4 ? 1.25 : 1; }
+let HILL = 6;                                // steepest climb asked of her car, %: the hill dial (3, 6, 8 or 12)
+function hill(up, avg){ const t = HILL; return up >= t + 9 ? 50 : up >= t + 4 ? 20 : up >= t ? 6 : avg >= t - 2 ? 1.25 : 1; }
+function reHill(g){
+  const E = g.E, GR = g.egrade, WT = g.WT, WF = g.WF;
+  for (let e = 0; e < E; e++){ WF[2 * e] = WT[2 * e] * hill(GR[3 * e + 1], GR[3 * e]); WF[2 * e + 1] = WT[2 * e + 1] * hill(GR[3 * e + 2], -GR[3 * e]); }
+}
+let BAN = null;                              // lefts she tapped Unprotected left on: directed edge in * 2^21 + edge out
 
 function brg(la1, lo1, la2, lo2){            // degrees clockwise from north, as build.py bearing()
   const k = Math.cos((la1 + la2) * 0.5e-6 * RAD);
@@ -480,6 +547,7 @@ function search(S, T, profile){
       if (!open && ((mc >> i) & 1) === 0) continue;
       const b = ADJ[a0 + i], eb = b >> 1, db = b & 1;
       if (!open && eb !== eT) continue;
+      if (BAN !== null && BAN.has(de * 2097152 + b)) continue;
       if ((EF[eb] & (db ? 2 : 1)) === 0) continue;
       let c = gc + sig;
       if (eb === e) c += TU;
@@ -560,7 +628,7 @@ function describe(r, S, T){
       const last = i === des.length - 1;               // the turn onto the destination street is always fine (Dec 11)
       const blocked = !last && bit !== 0 && (g.mcar[a] & bit) !== 0 && (g.marr[a] & bit) === 0;   // allowed for cars, not for arrow
       if (blocked) unprot++;
-      if (kind !== 'straight') turns.push({ci: coords.length - 1, kind, deg: Math.round(d), wl: bit !== 0 && (g.mwl[a] & bit) !== 0,
+      if (kind !== 'straight') turns.push({ci: coords.length - 1, kind, deg: Math.round(d), din: a, dout: de, wl: bit !== 0 && (g.mwl[a] & bit) !== 0,
         unprot: blocked, sig: (g.nflag[n] & 1) === 1, lat: g.lat[n] / 1e6, lon: g.lon[n] / 1e6});
     }
     for (let k = coords.length ? 1 : 0; k < pts.length; k++){
@@ -610,7 +678,7 @@ function routeReq(o, d, profile){
 /* =====================================================================
    SLOT 1 — APP: identity
    ===================================================================== */
-const BUILD = 'build 9';
+const BUILD = 'build 10';
 const APP = {
   key: 'arrow',
   name: 'arrow',
@@ -632,6 +700,8 @@ const CONF = {
   data: 'data/',                               // GitHub Pages, next to this file
   raw: 'https://raw.githubusercontent.com/MiteTython/Plane/main/arrow/data/',   // the same files when Pages lags
   maxPins: 8,            // stops only go where the usual way would leave this route; Apple allows about 13
+  appleStops: 13,        // pins + her own stops in one Apple Maps link
+  maxStops: 5,           // extra stops she can add
   pinGap: 70,            // metres between pins along the route
   quietPins: 4,          // cap when there's no usual way to compare against
   fwy: [0, 1, 3, 5, 7, 9],   // road classes no pin lands on: motorway, motorway_link, trunk_link, primary/secondary/tertiary links
@@ -724,6 +794,9 @@ const ICON = {
   car:'<svg viewBox="0 0 24 24" width="21" height="21" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 17v-4l2-5.5h12l2 5.5v4z"/><path d="M6.5 17v2.5M17.5 17v2.5M4 13h16"/></svg>',
   left:'<svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="#fff" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M16 20v-7a4 4 0 0 0-4-4H6"/><path d="m10 5-4 4 4 4"/></svg>',
   loc:'<svg viewBox="0 0 24 24" width="16" height="16" fill="#fff"><path d="M20.6 3.4 3.5 10.7l7.2 2.1 2.1 7.2z"/></svg>',
+  home:'<svg viewBox="0 0 24 24" width="16" height="16" fill="#fff"><path d="M12 3 2 11.5h3V20h5.5v-5.5h3V20H19v-8.5h3z"/></svg>',
+  work:'<svg viewBox="0 0 24 24" width="16" height="16" fill="#fff"><path d="M9 4h6a2 2 0 0 1 2 2v1h3a2 2 0 0 1 2 2v9a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V9a2 2 0 0 1 2-2h3V6a2 2 0 0 1 2-2zm0 3h6V6H9z"/></svg>',
+  nav:'<svg viewBox="0 0 24 24" width="21" height="21" fill="currentColor"><path d="M12 2 4.5 20.3l.7.7L12 18l6.8 3 .7-.7z"/></svg>',
   chev:'<svg class="chev" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="m9 6 6 6-6 6"/></svg>',
 };
 
@@ -736,11 +809,16 @@ const S = {
   searching: false,      // the search box has the keyboard
   picking: 'dest',       // what a search result fills: dest | origin
   here: null,            // live GPS fix
-  origin: okPlace(cfg.origin),   // null = the phone's location; a chosen start is kept on this phone
+  origin: null,          // null = the phone's location; a chosen start lasts this session only (Dec 19: no saved start address)
   dest: null,
+  stops: [],             // extra stops between start and destination, in order
+  pick: null,            // which route of the picker is showing: arrow_flat | arrow | car
+  models: {},            // every route the picker offers, by profile
+  bans: [],              // [edge in, edge out] of lefts she marked Unprotected left on this trip
   flat: cfg.flat !== false,      // avoid hills: on unless switched off on this phone
   route: null, busy: false, busyMsg: '', err: null,
 };
+if (cfg.origin){ delete cfg.origin; saveCfg(); log('cfg', 'dropped the saved start: the start is My Location unless picked for a trip'); }
 if (cfg.server){ delete cfg.server; saveCfg(); log('cfg', 'dropped the build 1 server address: routes are worked out on this phone now'); }
 
 /* =====================================================================
@@ -844,7 +922,9 @@ function drawRoute(){
   if (!ensureLayers()) return;
   const real = R && R.km > 0.005;
   MAP.getSource('route').setData(real ? lineGeo(R.coords) : EMPTY);
-  MAP.getSource('route-car').setData(real && R.car && !R.same && R.car.km > 0.005 ? lineGeo(R.car.coords) : EMPTY);
+  const others = real ? Object.values(S.models).filter(m=>m !== R && m.km > 0.005).map(m=>lineGeo(m.coords)) : [];
+  MAP.getSource('route-car').setData(others.length ? {type:'FeatureCollection', features:others} : EMPTY);
+  drawStops();
   revealRoutes(!!real && !R.drawn);
   if (R) R.drawn = true;
 }
@@ -870,8 +950,9 @@ function startWatch(){
     const first = !S.here;
     S.here = {lat:p.coords.latitude, lon:p.coords.longitude, acc:Math.round(p.coords.accuracy), at:Date.now()};
     if (first){ log('geo', `fix ±${S.here.acc} m`); if (MAP && !S.route) MAP.easeTo({center:[S.here.lon, S.here.lat], zoom:13.5, duration:reduced?0:700}); }
-    setMarker('here', [S.here.lon, S.here.lat], 'mk-here');
-  }, e=>log('geo', `watch ${e.code} ${e.message}`), {enableHighAccuracy:true, maximumAge:15000, timeout:20000});
+    if (!(DRV && DRV.sim)) setMarker('here', [S.here.lon, S.here.lat], 'mk-here');   // a simulated drive moves the dot itself
+    if (DRV && !DRV.sim) driveFix({...S.here, heading:p.coords.heading, speed:p.coords.speed});
+  }, e=>log('geo', `watch ${e.code} ${e.message}`), {enableHighAccuracy:true, maximumAge:DRV ? 0 : 15000, timeout:20000});
 }
 function stopWatch(){ if (WATCH != null){ navigator.geolocation.clearWatch(WATCH); WATCH = null; } }
 document.addEventListener('visibilitychange', ()=>{ document.hidden ? stopWatch() : startWatch(); });
@@ -1109,7 +1190,7 @@ function metaOf(m, src){
     vmax_mps:m.vmax_mps || null, src, kept:new Date().toISOString()};
 }
 async function loadIntoWorker(buf, meta){
-  const r = await workerCall('data.load', {type:'load', buf, turn:meta.turn_costs_s, vmax:meta.vmax_mps}, [buf], CONF.loadTimeout);
+  const r = await workerCall('data.load', {type:'load', buf, turn:meta.turn_costs_s, vmax:meta.vmax_mps, hill:hillPct()}, [buf], CONF.loadTimeout);
   if (r.edges !== meta.edges || r.nodes !== meta.nodes) fail('data.load', `${meta.edges} edges and ${meta.nodes} nodes (manifest)`, `${r.edges} and ${r.nodes}`);
   return r;
 }
@@ -1231,9 +1312,9 @@ function renderData(){
 /* =====================================================================
    SLOT 3b — the pipeline: here → routes (on the phone) → pins → Apple URL
    ===================================================================== */
-async function route(o, d, profile){
+async function route(o, d, profile, ban){
   const name = 'route.' + profile;
-  const m = await workerCall(name, {type:'route', o:{lat:o.lat, lon:o.lon}, d:{lat:d.lat, lon:d.lon}, profile}, null, CONF.routeTimeout);
+  const m = await workerCall(name, {type:'route', o:{lat:o.lat, lon:o.lon}, d:{lat:d.lat, lon:d.lon}, profile, ban:ban || S.bans}, null, CONF.routeTimeout);
   const r = m.route;
   if (!r || !Array.isArray(r.coords) || r.coords.length < 2) fail(name, 'at least 2 coordinates', r && Array.isArray(r.coords) ? r.coords.length : typeof r, {route:r});
   if (!Array.isArray(r.segDE) || r.segDE.length !== r.coords.length - 1 || !Array.isArray(r.segCls) || r.segCls.length !== r.coords.length - 1)
@@ -1279,7 +1360,7 @@ function choosePins(R, cum, carSet){
     R.turns.forEach((t, k)=>add(turnAt(t, k)[1], 4, t.kind + (t.wl ? ' on an arrow' : '')));
   }
   C.sort((a, b)=> a.prio - b.prio || (a.prio === 4 ? Math.min(a.d, total-a.d) - Math.min(b.d, total-b.d) : a.d - b.d));
-  const cap = carSet ? CONF.maxPins : CONF.quietPins, pick = [];
+  const cap = Math.min(carSet ? CONF.maxPins : CONF.quietPins, R.pinCap != null ? R.pinCap : 99), pick = [];
   for (const c of C){
     if (pick.length >= cap) break;
     if (pick.some(p=>Math.abs(p.d - c.d) < CONF.pinGap)) continue;
@@ -1288,7 +1369,7 @@ function choosePins(R, cum, carSet){
   pick.sort((a, b)=>a.d - b.d);
   return pick.map(p=>({d:Math.round(p.d), prio:p.prio, why:p.why, at:pointAt(co, cum, p.d)}));
 }
-function appleURL(o, d, pins){
+function appleURL(o, d, pins){   // pins: [{at:[lon, lat]}] in driving order (route pins and her stops)
   const f = (lat, lon)=>`${lat.toFixed(6)},${lon.toFixed(6)}`;
   const q = [];
   if (o && !o.here) q.push('source=' + f(o.lat, o.lon));
@@ -1297,19 +1378,24 @@ function appleURL(o, d, pins){
   q.push('mode=driving');
   return 'https://maps.apple.com/directions?' + q.join('&');
 }
-function buildModel(main, car, o, d, profile){
+function buildModel(main, car, o, d, profile, stops){
+  stops = stops || [];
   const co = main.coords, n = co.length, cum = cumDist(co);
-  if (main.unprot) fail('model', `no unprotected lefts on the ${profile} route`, `${main.unprot}: the router and the turn rules disagree`);
-  const carSet = car ? new Set(car.segDE) : null;
-  const pins = choosePins(main, cum, carSet);
+  if (main.unprot && profile !== 'car') fail('model', `no unprotected lefts on the ${profile} route`, `${main.unprot}: the router and the turn rules disagree`);
+  const carSet = car && profile !== 'car' ? new Set(car.segDE) : null;
+  main.pinCap = Math.max(0, CONF.appleStops - stops.length);
+  const pins = profile === 'car' ? [] : choosePins(main, cum, carSet);
+  const stopAt = (main.stopsAt || []).map((ci, k)=>({d:cum[Math.min(ci, n - 1)], at:[stops[k].lon, stops[k].lat], stop:k}));
+  const way = [...pins, ...stopAt].sort((a, b)=>a.d - b.d);
   if (pins.some(p=>!isFinite(p.at[0]) || !isFinite(p.at[1]))) fail('model', 'finite pin coordinates', JSON.stringify(pins).slice(0, 200));
   const lefts = main.turns.filter(t=>t.kind === 'left' && t.wl).map(t=>[t.lon, t.lat]);
   let div = 0;
   if (carSet) for (let i = 0; i < n - 1; i++) if (!carSet.has(main.segDE[i])) div += cum[i+1] - cum[i];
   return {coords:co, cum, pins, lefts, climb:main.climb, km:main.dist/1000, ms:main.time*1000, turnCi:main.turns.map(t=>t.ci),
+    turns:main.turns, stopsD:stopAt.map(x=>x.d), stops:stops.slice(), unprot:main.unprot || 0,
     car:car ? {coords:car.coords, cum:cumDist(car.coords), turnCi:car.turns.map(t=>t.ci), km:car.dist/1000, ms:car.time*1000, unprot:car.unprot || 0} : null,
     same:carSet ? div < 30 : false, divergedKm:carSet ? +(div/1000).toFixed(2) : null,
-    url:appleURL(o, d, pins), profile, at:Date.now()};
+    url:appleURL(o, d, way), profile, at:Date.now()};
 }
 /* ---- live-traffic times from Mapbox: Map Matching (driving-traffic) on points sampled along each
    route, so the time belongs to this exact line, not to whatever Mapbox would have picked. Only on a
@@ -1407,17 +1493,26 @@ async function plan(){
       const fix = await locateOnce(); S.here = fix; return {...fix, here:true};
     }, o=>({from:o.here ? 'gps' : o.name, lat:+o.lat.toFixed(5), lon:+o.lon.toFixed(5), acc:o.acc}));
     if (my !== PLANSEQ) return;
-    const profile = S.flat ? 'arrow_flat' : 'arrow';
-    const main = await stage('route.'+profile, ()=>route(o, S.dest, profile), sumRoute);
-    const car = await stage('route.car', ()=>route(o, S.dest, 'car'), sumRoute)
+    const pts = [o, ...S.stops, S.dest], profile = S.flat ? 'arrow_flat' : 'arrow';
+    const main = await stage('route.'+profile, ()=>routeVia(pts, profile), sumRoute);
+    const alt = S.flat ? await stage('route.arrow', ()=>routeVia(pts, 'arrow'), sumRoute)
+      .catch(()=>{ log('route.arrow', 'no hilly alternative'); return null; }) : null;
+    const car = await stage('route.car', ()=>routeVia(pts, 'car'), sumRoute)
       .catch(()=>{ log('route.car', 'no plain route to compare: pins fall back to the turns and both ends'); return null; });
     if (my !== PLANSEQ) return;
-    const R = await stage('model', async ()=>buildModel(main, car, o, S.dest, profile),
-      R=>({pins:R.pins.length, lefts:R.lefts.length, climb:R.climb, divergedKm:R.divergedKm, usualKm:R.car ? +R.car.km.toFixed(2) : null, usualUnprotected:R.car ? R.car.unprot : null, urlLen:R.url.length}));
+    const sum = R=>({pins:R.pins.length, stops:R.stops.length, lefts:R.lefts.length, climb:R.climb, divergedKm:R.divergedKm, usualKm:R.car ? +R.car.km.toFixed(2) : null, usualUnprotected:R.car ? R.car.unprot : null, urlLen:R.url.length});
+    const models = {};
+    models[profile] = await stage('model', async ()=>buildModel(main, car, o, S.dest, profile, S.stops), sum);
+    if (alt && !sameRoute(alt, main) && alt.time < main.time * 0.97) models.arrow = await stage('model.arrow', async ()=>buildModel(alt, car, o, S.dest, 'arrow', S.stops), sum);
+    if (car && car.unprot > 0 && !sameRoute(car, main)) models.car = await stage('model.car', async ()=>buildModel(car, null, o, S.dest, 'car', S.stops), sum);
+    S.models = models;
+    if (!models[S.pick]) S.pick = profile;
+    const R = models[S.pick];
     S.route = R;
     addTraffic(R, my);
     try { localStorage.setItem(APP.key+'-base', JSON.stringify({at:new Date().toISOString(), profile, km:+R.km.toFixed(2), min:+(R.ms/60000).toFixed(1), pins:R.pins.length, lefts:R.lefts.length, climb:R.climb, data:DATA.meta && DATA.meta.version})); } catch(_){}
     const rec = {lat:S.dest.lat, lon:S.dest.lon, name:S.dest.name, sub:S.dest.sub};
+    if (S.dest.fav) rec.name = S.dest.sub || rec.name;
     cfg.recents = [rec, ...(cfg.recents||[]).filter(x=>Math.abs(x.lat-rec.lat) > 1e-5 || Math.abs(x.lon-rec.lon) > 1e-5)].slice(0, 6); saveCfg();
   } catch(e){
     if (my !== PLANSEQ) return;
@@ -1470,17 +1565,25 @@ function pickOrigin(){
   Q.value = ''; syncBar(); S.query = ''; S.results = []; S.doneQ = ''; S.searchErr = null;
 }
 function pickDest(){ if (S.picking !== 'dest'){ S.picking = 'dest'; Q.placeholder = 'Where to?'; } }
+function pickMode(kind, placeholder){
+  S.picking = kind; Q.placeholder = placeholder;
+  Q.value = ''; syncBar(); S.query = ''; S.results = []; S.doneQ = ''; S.searchErr = null;
+}
 function renderDrop(){
   const el = document.getElementById('drop');
   if (!S.searching){ el.hidden = true; el.innerHTML = ''; return; }
   const q = S.query.trim(), rows = []; let eyebrow = '';
   if (S.picking === 'origin') rows.push({here:true, name:'My Location', sub:S.here ? `GPS, ±${S.here.acc} m` : 'the phone’s GPS'});
+  if (!q && (S.picking === 'dest' || S.picking === 'origin' || S.picking === 'stop')) for (const f of ['home', 'work']){
+    const p = okPlace(cfg[f]);
+    rows.push(p ? {...p, fav:f, name:FAV[f], sub:p.name} : {fav:f, add:true, name:`Add ${FAV[f]}`, sub:'Tap to save the address'});
+  }
   const lead = rows.length;
   if (q) rows.push(...S.results);
   else if ((cfg.recents||[]).length){ eyebrow = 'Recents'; rows.push(...cfg.recents); }
   const waiting = q && S.doneQ !== q && !S.searchErr;
   const none = q && S.doneQ === q && !S.results.length && !S.searchErr;
-  const row = (r, i)=>`<button class="trow" data-i="${i}"><span class="ico${r.here ? ' blue' : ''}">${r.here ? ICON.loc : ICON.pin}</span><span class="t"><b>${esc(r.name)}</b><i>${esc(r.sub||'')}</i></span></button>`;
+  const row = (r, i)=>`<button class="trow" data-i="${i}"><span class="ico${r.here ? ' blue' : r.fav ? ' fav' : ''}">${r.here ? ICON.loc : r.fav ? ICON[r.fav] : ICON.pin}</span><span class="t"><b>${esc(r.name)}</b><i>${esc(r.sub||'')}</i></span></button>`;
   const html = rows.slice(0, lead).map(row).join('')
     + (eyebrow ? `<div class="eyebrow">${eyebrow}</div>` : '')
     + (S.searchErr ? `<div class="msg bad">${esc(S.searchErr)}</div>` : '')
@@ -1493,18 +1596,35 @@ function renderDrop(){
 }
 function choose(p){
   const picking = S.picking;
+  if (p.add){                                              // "Add Home": the next pick is saved, not routed to
+    pickMode(p.fav, `${FAV[p.fav]} address`);
+    S.favBack = picking; Q.focus(); renderDrop(); return;
+  }
+  if (picking === 'home' || picking === 'work'){
+    cfg[picking] = {lat:p.lat, lon:p.lon, name:p.name, sub:p.sub || ''}; saveCfg();
+    log('fav', `${picking} set to ${p.name}`); toast(`${FAV[picking]} saved`);
+    pickMode(S.favBack || 'dest', S.favBack === 'origin' ? 'Starting point' : S.favBack === 'stop' ? 'Add a stop' : 'Where to?');
+    S.favBack = null; Q.focus(); renderDrop(); return;
+  }
   S.query = ''; S.results = []; S.doneQ = ''; S.searchErr = null;
   Q.value = ''; syncBar();
   S.searching = false; pickDest(); Q.blur(); renderDrop();
+  if (picking === 'stop'){
+    if (S.stops.length >= CONF.maxStops){ toast(`${CONF.maxStops} stops is the most Apple Maps takes with the route`, 'warn'); return; }
+    S.stops.push({lat:p.lat, lon:p.lon, name:p.name, sub:p.sub || ''});
+    log('pick', `stop ${S.stops.length}: ${p.name}`);
+    if (S.dest) plan(); else renderCard();
+    return;
+  }
   if (picking === 'origin'){
     S.origin = p.here ? null : {lat:p.lat, lon:p.lon, name:p.name, sub:p.sub || ''};
-    cfg.origin = S.origin || undefined; saveCfg();
     log('pick', 'start ' + (S.origin ? S.origin.name : 'My Location'));
     drawRoute();
     if (S.dest) plan(); else renderCard();
     return;
   }
-  S.dest = {lat:p.lat, lon:p.lon, name:p.name, sub:p.sub};
+  S.dest = {lat:p.lat, lon:p.lon, name:p.name, sub:p.sub, fav:p.fav || null};
+  S.pick = null; S.bans = [];
   log('pick', 'destination ' + p.name);
   plan();
 }
@@ -1513,24 +1633,21 @@ function fmtMi(km){ const mi = km/1.609344; return mi < 10 ? `${mi.toFixed(1)} m
 function cardHTML(){
   const R = S.route, d = S.dest;
   const head = `<div class="rhead"><div class="t"><h2>${esc(d.name)}</h2>${d.sub ? `<p>${esc(d.sub)}</p>` : ''}</div><button class="x" data-act="close" aria-label="Close">${ICON.x}</button></div>`;
-  const hills = `<div class="opt"><span class="ol">${ICON.hill}<span>Avoid hills</span></span><label class="switch"><input type="checkbox" id="flat" ${S.flat?'checked':''}><span></span></label></div>`;
+  const hills = `<div class="opt"><span class="ol">${ICON.hill}<span>Avoid hills</span></span><label class="switch"><input type="checkbox" id="flat" ${S.flat?'checked':''}><span></span></label></div>`
+    + (S.flat ? `<button class="opt hillrow" data-act="hills"><span class="ol"><span>Hills</span></span><span class="hv">${esc(HILLS[hillIdx()].name)} · ${HILLS[hillIdx()].grade}%</span>${ICON.chev}</button>` : '');
   const from = `<button class="from" data-act="from"><span class="k">From</span><span class="v">${esc(S.origin ? S.origin.name : 'My Location')}</span>${ICON.chev}</button>`;
   if (S.busy) return head + from + `<div class="busy empty" id="busyw">${esc(S.busyMsg) || (DATA.state === 'ready' ? 'Finding a way with no unprotected lefts' : 'Getting the LA roads ready')}</div>` + hills;
   if (S.err) return head + from + `<div class="err"><b>${esc(S.err.title)}</b><p>${esc(S.err.body)}</p>`
     + ((S.err.acts || []).length ? `<div class="btns">${S.err.acts.map(a=>`<button class="sec wide" data-act="${a}">${ACT_LABEL[a]}</button>`).join('')}</div>` : '') + `</div>` + hills;
-  if (!R) return head + from + hills;
-  const L = R.lefts.length, U = R.car ? R.car.unprot : 0, P = R.pins.length;
-  const mi = km => `${(km/1.609344).toFixed(1)} mi`;
-  const usual = !R.car ? ''
-    : R.same ? `<div class="usual"><i class="dot g"></i>Same road as the usual way</div>`
-    : `<div class="usual"><i class="dot g"></i>Usual way: ${R.traffic && R.traffic.usual != null ? `${fmtDur(R.traffic.usual)}, ` : ''}${mi(R.car.km)}, ${U ? `${U} unprotected left${U>1?'s':''}` : 'no unprotected lefts'}</div>`;
+  const stops = stopsHTML();
+  if (!R) return head + from + stops + hills;
+  const P = R.pins.length;
   const T = R.traffic || {}, tm = T.this != null;
-  return head + from + `<div class="big"><i class="dot b"></i><span>${tm ? fmtDur(T.this) : mi(R.km)}</span></div>`
-    + `<div class="facts">${tm ? `${mi(R.km)} · ` : ''}${L ? `${L} left${L>1?'s':''}, on a green arrow` : 'No lefts across traffic'} · steepest climb ${R.climb}%</div>`
-    + usual + hills
-    + `<a class="go" id="goApple" href="${esc(R.url)}">${ICON.car}<span>Open in Apple Maps</span></a>`
+  return head + from + stops + altsHTML() + hills
+    + `<div class="btn2"><button class="drive" data-act="drive">${ICON.nav}<span>Drive</span></button>`
+    + `<a class="go" id="goApple" href="${esc(R.url)}">${ICON.car}<span>Apple Maps</span></a></div>`
     + `<button class="sec wide" data-act="share" style="margin-top:8px">Send to a phone</button>`
-    + `<div class="note">${tm ? 'Times are with traffic right now, from Mapbox. ' : ''}${P ? `Apple Maps gets ${P} stop${P===1?'':'s'}, only where the usual way would leave this route.` : 'Apple Maps gets just the destination.'}</div>`;
+    + `<div class="note">${tm ? 'Times are with traffic right now, from Mapbox. ' : 'Times are without traffic. '}${R.profile === 'car' ? 'Apple Maps picks its own way on this one.' : P ? `Apple Maps gets ${P} extra stop${P===1?'':'s'} to hold it to this route.` : 'Apple Maps gets just your stops and the destination.'}</div>`;
 }
 function renderCard(){
   const el = document.getElementById('card');
@@ -1546,7 +1663,7 @@ function renderCard(){
   if (go) go.onclick = ()=>log('apple', {pins:S.route.pins.length, url:S.route.url});
 }
 function act(a){
-  if (a === 'close'){ PLANSEQ++; S.dest = null; S.route = null; S.err = null; S.busy = false; renderCard(); drawRoute(); return; }
+  if (a === 'close'){ PLANSEQ++; S.dest = null; S.route = null; S.models = {}; S.stops = []; S.bans = []; S.pick = null; S.err = null; S.busy = false; renderCard(); drawRoute(); return; }
   if (a === 'retry'){ if (S.dest) plan(); else loadData(); return; }
   if (a === 'from'){
     pickOrigin();
@@ -1556,7 +1673,365 @@ function act(a){
   }
   if (a === 'loc' || a === 'locretry'){ askLocation(); return; }
   if (a === 'share'){ shareRoute(); return; }
+  if (a === 'drive'){ startDrive(); return; }
+  if (a === 'hills'){ openHills(); return; }
+  if (a === 'addstop'){
+    if (S.stops.length >= CONF.maxStops){ toast(`${CONF.maxStops} stops is the most`, 'warn'); return; }
+    pickMode('stop', 'Add a stop'); Q.focus();
+    if (document.activeElement !== Q){ S.searching = true; renderDrop(); renderCard(); }
+    return;
+  }
+  if (a.startsWith('rmstop:')){ const k = +a.slice(7); const gone = S.stops.splice(k, 1)[0]; log('stop', `removed ${gone ? gone.name : k}`); if (S.dest) plan(); else renderCard(); return; }
+  if (a.startsWith('alt:')){ pickAlt(a.slice(4)); return; }
   if (a === 'reload'){ reloadApp(); return; }
+}
+
+/* =====================================================================
+   SLOT 5 — the rest of the native app, on the web (build 10, Dec 19):
+   Home and Work, extra stops, the route picker, the hill dial, and Drive:
+   turn-by-turn with voice and the one-tap Unprotected left reroute.
+   ===================================================================== */
+const FAV = {home:'Home', work:'Work'};
+
+/* ---- hills: four stops from the rpm-slider mockup, her first-generation Spectra's revs ---- */
+const HILLS = [
+  {grade:3,  rpm:2200, name:'Easy on her car', line:'Stays in 2nd or 3rd. She barely feels the hills.'},
+  {grade:6,  rpm:3100, name:'Normal',          line:'Drops to 2nd on the climbs. She’ll hear it work.'},
+  {grade:8,  rpm:3250, name:'Working',         line:'Long climbs in 2nd. Keep steady on the gas.'},
+  {grade:12, rpm:4000, name:'Working hard',    line:'Can drop to 1st on the steepest streets. Loud and slow.'},
+];
+function hillIdx(){ const i = cfg.hill; return Number.isInteger(i) && i >= 0 && i < HILLS.length ? i : 1; }
+function hillPct(){ return HILLS[hillIdx()].grade; }
+async function setHill(i){
+  if (!(i >= 0 && i < HILLS.length)){ log('hills', `FAIL expected a stop 0–${HILLS.length - 1}, got ${i}`); return; }
+  cfg.hill = i; saveCfg();
+  log('hills', `${HILLS[i].name}: steepest climb ${HILLS[i].grade}%`);
+  if (DATA.state === 'ready'){
+    try { await stage('hills', ()=>workerCall('hills', {type:'hill', pct:HILLS[i].grade}, null, 15000), r=>({pct:r.pct, ms:r.ms})); }
+    catch(e){ toast('Couldn’t change the hill setting', 'bad'); return; }
+  }
+  if (S.dest && !DRV && S.flat) plan(); else renderCard();
+}
+function openHills(){
+  const MAX = 7000, RED = 6500, A0 = 150, SWEEP = 240, cx = 115, cy = 110, R = 92;
+  const pol = (r, deg)=>{ const a = deg * Math.PI / 180; return [cx + r * Math.cos(a), cy + r * Math.sin(a)]; };
+  const arc = (r, d0, d1)=>{ const [x0, y0] = pol(r, d0), [x1, y1] = pol(r, d1); return `M${x0} ${y0} A${r} ${r} 0 ${d1 - d0 > 180 ? 1 : 0} 1 ${x1} ${y1}`; };
+  const ang = rpm => A0 + SWEEP * Math.min(rpm, MAX) / MAX;
+  let h = `<circle cx="${cx}" cy="${cy}" r="${R + 8}" fill="#1c1c1e"/><path d="${arc(R - 6, ang(RED), ang(MAX))}" stroke="#ff453a" stroke-width="7" fill="none"/>`;
+  for (let r = 0; r <= MAX; r += 250){
+    const major = r % 1000 === 0, half = r % 500 === 0;
+    const [x0, y0] = pol(R - (major ? 16 : half ? 11 : 7), ang(r)), [x1, y1] = pol(R - 2, ang(r));
+    h += `<line x1="${x0}" y1="${y0}" x2="${x1}" y2="${y1}" stroke="${r >= RED ? '#ff453a' : '#f2f2f7'}" stroke-width="${major ? 2.4 : 1.2}" stroke-linecap="round"/>`;
+    if (major){ const [tx, ty] = pol(R - 30, ang(r)); h += `<text x="${tx}" y="${ty + 5}" text-anchor="middle" font-size="15" font-weight="600" fill="${r >= 7000 ? '#ff453a' : '#f2f2f7'}" font-family="-apple-system,sans-serif">${r / 1000}</text>`; }
+  }
+  h += `<text x="${cx}" y="${cy + 34}" text-anchor="middle" font-size="9" fill="#8e8e93" font-family="-apple-system,sans-serif" letter-spacing="1">×1000 r/min</text>`
+    + `<text id="trpm" x="${cx}" y="${cy + 56}" text-anchor="middle" font-size="16" font-weight="600" fill="#f2f2f7" font-family="-apple-system,sans-serif"></text>`
+    + `<g id="tneedle" style="transform-origin:${cx}px ${cy}px;transition:transform .35s cubic-bezier(.3,1.4,.5,1)"><line x1="${cx - 12}" y1="${cy}" x2="${cx + R - 10}" y2="${cy}" stroke="#ff9f0a" stroke-width="3.5" stroke-linecap="round"/></g>`
+    + `<circle cx="${cx}" cy="${cy}" r="8" fill="#2c2c2e" stroke="#ff9f0a" stroke-width="2"/>`;
+  log('hills', 'dial opened');
+  sheet(`<div class="sh"><h3>Hills</h3></div>
+    <div class="group hillg"><svg viewBox="0 0 230 205" width="230" height="205" aria-hidden="true">${h}</svg>
+      <div class="hname" id="hname"></div><div class="hline" id="hline"></div>
+      <input type="range" min="0" max="3" step="1" id="hrange" value="${hillIdx()}" aria-label="How hard arrow lets her car work on hills">
+      <div class="hends"><span>Avoid more hills</span><span>Faster routes</span></div></div>
+    <div class="mini" style="padding:0 4px">An estimate for her automatic Spectra on the steepest climb of a route, not a live reading. Steepest climb arrow plans for: <b id="hpct"></b>. Steeper streets are still used when there’s no other way, never “no route”.</div>`, s=>{
+    const show = i=>{
+      const st = HILLS[i];
+      s.querySelector('#hname').textContent = st.name;
+      s.querySelector('#hline').textContent = st.line;
+      s.querySelector('#trpm').textContent = `about ${st.rpm.toLocaleString('en-US')}`;
+      s.querySelector('#tneedle').style.transform = `rotate(${ang(st.rpm)}deg)`;
+      s.querySelector('#hpct').textContent = `${st.grade}%`;
+    };
+    const rg = s.querySelector('#hrange');
+    rg.addEventListener('input', ()=>{ show(+rg.value); if (navigator.vibrate) navigator.vibrate(8); });
+    rg.addEventListener('change', ()=>setHill(+rg.value));
+    show(hillIdx());
+  });
+}
+
+/* ---- routes through her stops: one router call per leg, joined end to end ---- */
+const sameRoute = (a, b)=>Math.abs(a.dist - b.dist) < 50 && Math.abs(a.time - b.time) < 20;
+async function routeVia(pts, profile, ban){
+  if (pts.length < 2) fail('route.' + profile, 'a start and a destination', `${pts.length} points`);
+  const legs = [];
+  for (let k = 0; k + 1 < pts.length; k++) legs.push(await route(pts[k], pts[k + 1], profile, ban));
+  const out = {coords:[], segDE:[], segCls:[], turns:[], unprot:0, dist:0, time:0, cost:0, climb:0, stopsAt:[], profile,
+    pops:0, tries:0, ms:0, snapO:legs[0].snapO, snapD:legs[legs.length - 1].snapD};
+  legs.forEach((r, k)=>{
+    const off = out.coords.length;
+    if (k > 0){ out.stopsAt.push(off); out.segDE.push(-1); out.segCls.push(r.segCls[0]); }   // the stop itself: a join of a few metres
+    for (const c of r.coords) out.coords.push(c);
+    for (const x of r.segDE) out.segDE.push(x);
+    for (const x of r.segCls) out.segCls.push(x);
+    for (const t of r.turns) out.turns.push({...t, ci:t.ci + off});
+    out.unprot += r.unprot || 0; out.dist += r.dist; out.time += r.time; out.cost += r.cost || 0;
+    out.climb = Math.max(out.climb, r.climb || 0); out.pops += r.pops || 0; out.tries += r.tries || 0; out.ms += r.ms || 0;
+  });
+  if (out.segDE.length !== out.coords.length - 1) fail('route.' + profile, `${out.coords.length - 1} segments after joining ${legs.length} legs`, out.segDE.length);
+  return out;
+}
+function stopsHTML(){
+  const rows = S.stops.map((p, k)=>`<div class="stoprow"><span class="sn">${k + 1}</span><span class="sv">${esc(p.name)}</span><button class="rm" data-act="rmstop:${k}" aria-label="Remove stop ${k + 1}">${ICON.x}</button></div>`).join('');
+  return `<div class="stops">${rows}${S.stops.length < CONF.maxStops ? `<button class="addstop" data-act="addstop">+ Add a stop</button>` : ''}</div>`;
+}
+function drawStops(){
+  (MK.stops || []).forEach(m=>m.remove()); MK.stops = [];
+  if (!MAP || !GL) return;
+  S.stops.forEach((p, k)=>{ const el = document.createElement('div'); el.className = 'mk-stop'; el.textContent = String(k + 1); MK.stops.push(new GL.Marker({element:el}).setLngLat([p.lon, p.lat]).addTo(MAP)); });
+}
+
+/* ---- the route picker: no-left/no-hill first, then faster alternates ---- */
+const ALT_LABEL = {arrow_flat:'No hard lefts, easy on hills', arrow:'No hard lefts', car:'Fastest'};
+function altsHTML(){
+  const keys = ['arrow_flat', 'arrow', 'car'].filter(k=>S.models[k]);
+  return `<div class="alts">${keys.map(k=>{
+    const m = S.models[k], on = k === S.pick, T = m.traffic || {}, L = m.lefts.length;
+    const sub = k === 'car'
+      ? `${m.unprot} unprotected left${m.unprot === 1 ? '' : 's'} · climbs ${m.climb}%`
+      : `${L ? `${L} green-arrow left${L > 1 ? 's' : ''}` : 'No lefts across busy streets'} · climbs ${m.climb}%`;
+    return `<button class="alt${on ? ' on' : ''}${k === 'car' ? ' risky' : ''}" data-act="alt:${k}"><span class="am"><b>${fmtDur(T.this != null ? T.this : m.ms)}</b><i>${fmtMi(m.km)}</i></span><span class="al"><b>${ALT_LABEL[k]}</b><i>${sub}</i></span></button>`;
+  }).join('')}</div>`;
+}
+function pickAlt(k){
+  if (!S.models[k]){ log('pick', `FAIL expected a ${k} route in the picker, got ${Object.keys(S.models).join(', ') || 'none'}`); return; }
+  S.pick = k; S.route = S.models[k];
+  log('pick', `route ${k}: ${fmtMi(S.route.km)}, ${fmtDur(S.route.ms)}, ${S.route.unprot} unprotected`);
+  renderCard(); drawRoute();
+  if (!S.route.traffic) addTraffic(S.route, PLANSEQ);
+}
+
+/* =====================================================================
+   Drive: turn-by-turn on this page. GPS each second, voice from the phone,
+   the screen held on (Wake Lock). The route is the one on the card.
+   ===================================================================== */
+let DRV = null;
+const MAN = {
+  left:'<svg viewBox="0 0 48 48" width="46" height="46" fill="none" stroke="currentColor" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"><path d="M32 42V22a6 6 0 0 0-6-6H12"/><path d="M19 8l-8 8 8 8"/></svg>',
+  right:'<svg viewBox="0 0 48 48" width="46" height="46" fill="none" stroke="currentColor" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"><path d="M16 42V22a6 6 0 0 1 6-6h14"/><path d="M29 8l8 8-8 8"/></svg>',
+  uturn:'<svg viewBox="0 0 48 48" width="46" height="46" fill="none" stroke="currentColor" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"><path d="M14 42V18a9 9 0 0 1 18 0v14"/><path d="M24 26l8 8 8-8"/></svg>',
+  straight:'<svg viewBox="0 0 48 48" width="46" height="46" fill="none" stroke="currentColor" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"><path d="M24 42V8"/><path d="M15 17l9-9 9 9"/></svg>',
+  arrive:'<svg viewBox="0 0 48 48" width="46" height="46" fill="currentColor"><path d="M24 4a13 13 0 0 0-13 13c0 9.8 13 27 13 27s13-17.2 13-27A13 13 0 0 0 24 4zm0 18a5 5 0 1 1 0-10 5 5 0 0 1 0 10z"/></svg>',
+};
+const M2FT = 3.28084, MILE = 1609.344;
+function fmtDist(m){ return m < 0.1 * MILE ? `${Math.max(50, Math.round(m * M2FT / 50) * 50)} ft` : `${(m / MILE).toFixed(m < 10 * MILE ? 1 : 0)} mi`; }
+function sayDist(m){
+  if (m < 250) return `${Math.max(100, Math.round(m * M2FT / 100) * 100)} feet`;
+  if (m < 550) return 'a quarter mile';
+  if (m < 950) return 'half a mile';
+  const x = (m / MILE).toFixed(1).replace(/\.0$/, '');
+  return `${x} mile${x === '1' ? '' : 's'}`;
+}
+function turnText(t){
+  const a = Math.abs(t.deg || 90), side = t.kind;
+  let v = t.kind === 'uturn' ? 'Make a U-turn' : a < 60 ? `Bear ${side}` : a > 135 ? `Make a sharp ${side}` : `Turn ${side}`;
+  if (t.kind === 'left' && t.wl) v += ' on the green arrow';
+  else if (t.sig && t.kind !== 'uturn') v += ' at the light';
+  return v;
+}
+function say(text){ if (!DRV || DRV.mute) return; sayLines([text]); DRV.said++; }
+
+async function holdScreen(){
+  if (!DRV) return;
+  if (!('wakeLock' in navigator)){ if (!DRV.wakeWarned){ DRV.wakeWarned = true; log('drive', 'FAIL expected the Screen Wake Lock API, got none: the screen may sleep'); toast('Set Auto-Lock to Never while driving: this phone won’t let arrow keep the screen on', 'warn'); } return; }
+  try {
+    if (DRV.wake && !DRV.wake.released) return;
+    DRV.wake = await navigator.wakeLock.request('screen');
+    log('drive', 'screen held on');
+    DRV.wake.addEventListener('release', ()=>log('drive', 'screen hold released'));
+  } catch(e){ log('drive', `FAIL expected the screen held on, got ${e.name}: ${e.message}`); }
+}
+document.addEventListener('visibilitychange', ()=>{ if (DRV && !document.hidden){ holdScreen(); log('drive', 'back on screen'); } });
+
+function startDrive(){
+  const R = S.route;
+  if (!R || S.busy){ toast('Wait for the route first', 'warn'); return; }
+  const first = (R.turns || [])[0];
+  DRV = {R, along:0, seg:0, off:0, fixes:0, said:0, spoken:new Set(), stopDone:new Set(), t0:Date.now(), sim:!!cfg.sim, simD:0,
+    rerouting:false, wake:null, last:null, arrived:false, undo:null};
+  // inside the tap: iPhones only let a page speak after one
+  sayLines([`Starting the route to ${S.dest.name}.` + (first ? ` In ${sayDist(R.cum[Math.min(first.ci, R.cum.length - 1)])}, ${turnText(first).toLowerCase()}.` : '')]);
+  log('drive', {start:S.dest.name, profile:R.profile, km:+R.km.toFixed(2), turns:(R.turns || []).length, stops:R.stops.length, sim:DRV.sim, bans:S.bans.length});
+  holdScreen();
+  document.getElementById('app').classList.add('driving');
+  renderDrive();
+  stopWatch(); startWatch();                             // fresh fixes only (maximumAge 0) while driving
+  if (DRV.sim) DRV.timer = setInterval(simTick, 1000);
+  else if (S.here) driveFix(S.here);
+}
+function simTick(){
+  if (!DRV) return;
+  const R = DRV.R, total = R.cum[R.cum.length - 1];
+  DRV.simD = Math.min(total, DRV.simD + 13.4 * 4);       // 30 mph at 4×
+  const [lon, lat] = pointAt(R.coords, R.cum, DRV.simD);
+  S.here = {lat, lon, acc:5, at:Date.now()};
+  setMarker('here', [lon, lat], 'mk-here');
+  driveFix({lat, lon, acc:5});
+}
+function snapAlong(R, lon, lat, from){
+  const co = R.coords, n = co.length, kx = Math.cos(lat * Math.PI / 180) * 111320, ky = 110574;
+  let best = {d:Infinity, i:0, t:0};
+  const scan = (i0, i1)=>{
+    for (let i = Math.max(0, i0); i < Math.min(n - 1, i1); i++){
+      const ax = (co[i][0] - lon) * kx, ay = (co[i][1] - lat) * ky, bx = (co[i + 1][0] - lon) * kx, by = (co[i + 1][1] - lat) * ky;
+      const dx = bx - ax, dy = by - ay, L2 = dx * dx + dy * dy;
+      const t = L2 ? Math.max(0, Math.min(1, -(ax * dx + ay * dy) / L2)) : 0;
+      const d = Math.hypot(ax + t * dx, ay + t * dy);
+      if (d < best.d) best = {d, i, t};
+    }
+  };
+  scan(from - 3, from + 400);
+  if (best.d > 60) scan(0, n - 1);
+  return {...best, along:R.cum[best.i] + best.t * (R.cum[best.i + 1] - R.cum[best.i])};
+}
+function driveFix(f){
+  if (!DRV || DRV.arrived) return;
+  const R = DRV.R, total = R.cum[R.cum.length - 1];
+  DRV.fixes++; DRV.last = f;
+  const s = snapAlong(R, f.lon, f.lat, DRV.seg);
+  if (s.d > Math.max(45, Math.min(120, (f.acc || 20) * 1.5))){
+    DRV.off++;
+    if (DRV.off === 1 || DRV.off % 5 === 0) log('drive', `off the line ${Math.round(s.d)} m (±${f.acc} m), fix ${DRV.off}`);
+    if (DRV.off >= 3 && !DRV.rerouting) reroute('off route');
+  } else {
+    DRV.off = 0;
+    if (s.along > DRV.along - 40) DRV.along = Math.max(s.along, DRV.along - 5);   // GPS jitter never runs the route backwards
+    DRV.seg = s.i;
+  }
+  if (DRV.fixes % 30 === 1) log('drive', {fix:DRV.fixes, along_m:Math.round(DRV.along), of_m:Math.round(total), off_m:Math.round(s.d), acc:f.acc});
+  // stops on the way
+  (R.stopsD || []).forEach((d, k)=>{ if (!DRV.stopDone.has(k) && DRV.along >= d - 30){ DRV.stopDone.add(k); say(`You’ve reached stop ${k + 1}, ${R.stops[k].name}.`); log('drive', `stop ${k + 1} reached`); } });
+  if (DRV.along >= total - 30){ arrive(); return; }
+  // the next turn and when to say it
+  const nx = nextTurn();
+  if (nx){
+    const {t, k, dt} = nx;
+    const band = dt <= 60 ? 'now' : dt <= 230 ? 'near' : dt <= 900 ? 'far' : null;
+    const key = `${k}:${band}`;
+    if (band && !DRV.spoken.has(key)){
+      DRV.spoken.add(key);
+      if (band === 'far') DRV.spoken.add(`${k}:far`);
+      if (band === 'near') DRV.spoken.add(`${k}:far`);
+      if (band === 'now'){ DRV.spoken.add(`${k}:far`); DRV.spoken.add(`${k}:near`); }
+      const txt = band === 'now' ? `${turnText(t)}.` : `In ${sayDist(dt)}, ${turnText(t).toLowerCase()}.`;
+      say(txt); log('drive', `say “${txt}”`);
+    }
+  }
+  renderDrive();
+  followCam(f, s);
+}
+function nextTurn(){
+  const R = DRV.R, ts = R.turns || [];
+  for (let k = 0; k < ts.length; k++){
+    const d = R.cum[Math.min(ts[k].ci, R.cum.length - 1)];
+    if (d > DRV.along + 8) return {t:ts[k], k, d, dt:d - DRV.along};
+  }
+  return null;
+}
+function followCam(f, s){
+  if (!MAP || !DRV) return;
+  const co = DRV.R.coords, i = Math.min(s.i, co.length - 2);
+  const kx = Math.cos(co[i][1] * Math.PI / 180);
+  let b = Math.atan2((co[i + 1][0] - co[i][0]) * kx, co[i + 1][1] - co[i][1]) * 180 / Math.PI;
+  if (!isFinite(b)) b = MAP.getBearing();
+  try { MAP.easeTo({center:[f.lon, f.lat], bearing:b, pitch:55, zoom:16.4, duration:DRV.sim ? 950 : 900, easing:x=>x,
+    padding:{top:Math.round(innerHeight * 0.42), bottom:150, left:0, right:0}}); } catch(e){ log('drive', `camera: ${e.message}`); }
+}
+function renderDrive(){
+  const el = document.getElementById('drive');
+  if (!DRV){ el.hidden = true; el.innerHTML = ''; return; }
+  const R = DRV.R, total = R.cum[R.cum.length - 1], left = Math.max(0, total - DRV.along);
+  const msLeft = R.ms * (left / Math.max(1, total)), eta = new Date(Date.now() + msLeft);
+  const nx = DRV.arrived ? null : nextTurn();
+  const man = DRV.arrived ? MAN.arrive : nx ? (MAN[nx.t.kind] || MAN.straight) : MAN.arrive;
+  const big = DRV.arrived ? 'Arrived' : nx ? fmtDist(nx.dt) : fmtDist(left);
+  const ins = DRV.arrived ? esc(S.dest.name) : nx ? esc(turnText(nx.t)) : `${esc(S.dest.name)} ahead`;
+  const then = !DRV.arrived && nx ? ((R.turns || [])[nx.k + 1] ? `Then ${turnText(R.turns[nx.k + 1]).toLowerCase()}` : 'Then the destination') : '';
+  el.hidden = false;
+  el.innerHTML = `<div class="dtop"><span class="dico${nx && nx.t.kind === 'left' && nx.t.wl ? ' arrowl' : ''}">${man}</span><div class="dtx"><b>${big}</b><span>${ins}</span>${then ? `<i>${esc(then)}</i>` : ''}</div></div>
+    ${DRV.rerouting ? '<div class="dmsg">Finding a new way…</div>' : ''}
+    ${DRV.undo ? `<div class="dundo"><span>Avoiding that left</span><button data-d="undo">Undo</button></div>` : ''}
+    ${DRV.arrived ? '' : `<button class="unprot" data-d="unprot">Unprotected left</button>`}
+    <div class="dbot"><div class="deta"><b>${eta.toLocaleTimeString([], {hour:'numeric', minute:'2-digit'})}</b><span>${fmtDur(msLeft)} · ${fmtMi(left / 1000)}${DRV.sim ? ' · simulated' : ''}</span></div><button class="dend" data-d="end">End</button></div>`;
+  el.querySelectorAll('[data-d]').forEach(b=>b.onclick = ()=>driveAct(b.dataset.d));
+}
+function driveAct(a){
+  if (a === 'end'){ endDrive('ended'); return; }
+  if (a === 'unprot'){ unprotLeft(); return; }
+  if (a === 'undo'){ undoLeft(); return; }
+}
+// One tap: the next left on this route is one she won't take. Marked for this trip, rerouted on the phone.
+async function unprotLeft(){
+  if (!DRV || DRV.rerouting) return;
+  const R = DRV.R, ts = R.turns || [];
+  let hit = null;
+  for (const t of ts){
+    const d = R.cum[Math.min(t.ci, R.cum.length - 1)];
+    if (d <= DRV.along + 10) continue;
+    if (d > DRV.along + 4000) break;
+    if (t.kind === 'left' && t.din != null){ hit = {t, d}; break; }
+  }
+  if (!hit){ say('No left turn coming up.'); toast('No left turn in the next 2½ miles', 'warn'); log('drive', 'unprotected left: none ahead'); return; }
+  const ban = [hit.t.din, hit.t.dout];
+  S.bans.push(ban);
+  log('drive', {unprotected_left:{at:[+hit.t.lat.toFixed(5), +hit.t.lon.toFixed(5)], ahead_m:Math.round(hit.d - DRV.along), green_arrow:!!hit.t.wl, bans:S.bans.length}});
+  say('OK. Finding a way around that left.');
+  const ok = await reroute('unprotected left');
+  if (!ok){ S.bans.pop(); say('There’s no way around that one. Keep to the route.'); toast('No way around that left', 'bad'); return; }
+  DRV.undo = ban; renderDrive();
+  clearTimeout(DRV.undoT); DRV.undoT = setTimeout(()=>{ if (DRV){ DRV.undo = null; renderDrive(); } }, 7000);
+}
+async function undoLeft(){
+  if (!DRV || !DRV.undo) return;
+  const ban = DRV.undo; DRV.undo = null;
+  S.bans = S.bans.filter(b=>b !== ban);
+  log('drive', 'unprotected left: undone');
+  await reroute('undo');
+}
+async function reroute(why){
+  if (!DRV || DRV.rerouting) return false;
+  DRV.rerouting = true; renderDrive();
+  const f = DRV.last || S.here;
+  const R = DRV.R, profile = R.profile;
+  const rest = R.stops.filter((p, k)=>!DRV.stopDone.has(k));
+  const o = {lat:f.lat, lon:f.lon};
+  if (why === 'off route') say('Rerouting.');
+  try {
+    const r = await stage('drive.reroute', ()=>routeVia([o, ...rest, S.dest], profile), sumRoute);
+    const M = await stage('drive.model', async ()=>buildModel(r, null, o, S.dest, profile, rest), m=>({km:+m.km.toFixed(2), turns:m.turns.length, why}));
+    if (!DRV) return false;
+    DRV.R = M; DRV.along = 0; DRV.seg = 0; DRV.off = 0; DRV.simD = 0; DRV.spoken = new Set(); DRV.stopDone = new Set();
+    S.route = M; S.models = {[profile]:M}; S.pick = profile; S.stops = rest;
+    drawRoute();
+    return true;
+  } catch(e){
+    log('drive', `FAIL reroute (${why}): ${e.message}`);
+    if (why === 'off route') toast('Couldn’t find a new way yet: keep going, trying again', 'warn');
+    return false;
+  } finally {
+    if (DRV){ DRV.rerouting = false; DRV.off = 0; renderDrive(); }
+  }
+}
+function arrive(){
+  if (!DRV || DRV.arrived) return;
+  DRV.arrived = true;
+  say(`You’ve arrived at ${S.dest.name}.`);
+  log('drive', {arrived:S.dest.name, min:+((Date.now() - DRV.t0) / 60000).toFixed(1), fixes:DRV.fixes, said:DRV.said, bans:S.bans.length});
+  renderDrive();
+  setTimeout(()=>{ if (DRV && DRV.arrived) endDrive('arrived'); }, 6000);
+}
+function endDrive(why){
+  if (!DRV) return;
+  log('drive', `end (${why}) after ${((Date.now() - DRV.t0) / 60000).toFixed(1)} min, ${DRV.fixes} fixes`);
+  clearInterval(DRV.timer); clearTimeout(DRV.undoT);
+  try { if (DRV.wake) DRV.wake.release(); } catch(_){}
+  try { if (window.speechSynthesis) speechSynthesis.cancel(); } catch(_){}
+  DRV = null;
+  document.getElementById('app').classList.remove('driving');
+  renderDrive();
+  stopWatch(); startWatch();
+  if (MAP) try { MAP.easeTo({pitch:0, bearing:0, padding:{top:0, bottom:0, left:0, right:0}, duration:600}); } catch(_){}
+  renderCard(); setTimeout(fitRoute, 650);
 }
 
 // The Apple Maps link, through the share sheet (Messages, AirDrop) or, without one, the clipboard.
@@ -1648,6 +2123,12 @@ function openSettings(){
       <div class="row"><span class="k">Reload app</span><button class="sec" data-s="reload">Reload</button></div>
     </div>
     <div class="group">
+      ${['home', 'work'].map(f=>{ const p = okPlace(cfg[f]); return `<div class="row"><span class="k">${FAV[f]}</span><span class="rowbtns"><span class="mini favname">${p ? esc(p.name) : 'not set'}</span>${p ? `<button class="sec" data-fav-rm="${f}">Remove</button>` : ''}</span></div>`; }).join('')}
+      <div class="row"><span class="k">Hills</span><button class="sec" data-s="hills">${esc(HILLS[hillIdx()].name)} · ${HILLS[hillIdx()].grade}%</button></div>
+      <div class="row col"><div style="display:flex;justify-content:space-between;align-items:center"><span class="k">Simulate drives</span><label class="switch"><input type="checkbox" id="simdrv" ${cfg.sim ? 'checked' : ''}><span></span></label></div>
+        <div class="mini">For testing at home: Drive moves along the route at 4× speed instead of following GPS.</div></div>
+    </div>
+    <div class="group">
       <div class="row"><span class="k">Gauntlet</span><button class="sec" data-s="gauntlet">Run</button></div>
       <div class="row"><span class="k">Hell list</span><button class="sec" data-s="hell">Open</button></div>
       ${g ? `<div class="row"><span class="mini">Last run ${esc(fmtWhen(g.at))}: ${g.pass} pass · ${g.warn} warn · ${g.fail} fail</span></div>` : ''}
@@ -1683,6 +2164,9 @@ function openSettings(){
       .then(()=>toast('Link copied: open it once on the other phone'), ()=>toast('Couldn’t copy', 'bad'));
     s.querySelectorAll('[data-look]').forEach(b=>b.onclick = ()=>{ cfg.look = b.dataset.look; saveCfg(); applyLook(); s.querySelectorAll('[data-look]').forEach(x=>x.setAttribute('aria-pressed', x === b)); });
     s.querySelector('[data-s=reload]').onclick = reloadApp;
+    s.querySelectorAll('[data-fav-rm]').forEach(b=>b.onclick = ()=>{ const f = b.dataset.favRm; delete cfg[f]; saveCfg(); log('fav', `${f} removed`); toast(`${FAV[f]} removed`); closeSheet(); });
+    s.querySelector('[data-s=hills]').onclick = ()=>{ closeSheet(); setTimeout(openHills, 320); };
+    s.querySelector('#simdrv').onchange = e=>{ cfg.sim = e.target.checked; saveCfg(); log('cfg', `simulate drives ${cfg.sim ? 'on' : 'off'}`); };
     s.querySelector('[data-s=hear]').onclick = ()=>{
       const v = sayLines(SAMPLE_DIRECTIONS);                     // inside the tap: iPhones only let a page speak after one
       const m = s.querySelector('#vmsg'); if (m) m.textContent = voiceNote(v, true);
