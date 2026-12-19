@@ -264,6 +264,12 @@ html.looking,html.looking *{transition:background-color .3s ease,color .3s ease,
 .deta span{color:var(--muted);font-size:14px}
 .dend{background:var(--red);color:#fff;font-weight:700;border-radius:12px;min-height:48px;padding:0 22px;font-size:17px}
 
+/* build 12: % and rpm under each hill stop */
+.hticks{display:grid;grid-template-columns:repeat(4,1fr);width:100%;margin-top:6px}
+.htk{display:flex;flex-direction:column;align-items:center;padding:6px 0;border-radius:10px}
+.htk b{font-size:17px;font-weight:700;font-variant-numeric:tabular-nums}
+.htk i{font-style:normal;font-size:12px;color:var(--muted);font-variant-numeric:tabular-nums}
+.htk.on{background:color-mix(in srgb,#ff9f0a 18%,transparent)}.htk.on b{color:#ff9f0a}
 /* build 11: skipped unprotected lefts */
 .skip{display:flex;align-items:center;gap:10px;width:100%;text-align:left;min-height:48px;border-top:1px solid var(--line);margin-top:6px}
 .skip .sk{flex:1;display:flex;flex-direction:column;min-width:0}
@@ -692,7 +698,7 @@ function routeReq(o, d, profile){
 /* =====================================================================
    SLOT 1 — APP: identity
    ===================================================================== */
-const BUILD = 'build 11';
+const BUILD = 'build 12';
 const APP = {
   key: 'arrow',
   name: 'arrow',
@@ -1651,7 +1657,7 @@ function cardHTML(){
   const R = S.route, d = S.dest;
   const head = `<div class="rhead"><div class="t"><h2>${esc(d.name)}</h2>${d.sub ? `<p>${esc(d.sub)}</p>` : ''}</div><button class="x" data-act="close" aria-label="Close">${ICON.x}</button></div>`;
   const hills = `<div class="opt"><span class="ol">${ICON.hill}<span>Avoid hills</span></span><label class="switch"><input type="checkbox" id="flat" ${S.flat?'checked':''}><span></span></label></div>`
-    + (S.flat ? `<button class="opt hillrow" data-act="hills"><span class="ol"><span>Hills</span></span><span class="hv">${esc(HILLS[hillIdx()].name)} · ${HILLS[hillIdx()].grade}%</span>${ICON.chev}</button>` : '');
+    + (S.flat ? `<button class="opt hillrow" data-act="hills"><span class="ol"><span>Hills</span></span><span class="hv">${esc(HILLS[hillIdx()].name)} · ${HILLS[hillIdx()].grade}% · ~${HILLS[hillIdx()].rpm.toLocaleString('en-US')} rpm</span>${ICON.chev}</button>` : '');
   const from = `<button class="from" data-act="from"><span class="k">From</span><span class="v">${esc(S.origin ? S.origin.name : 'My Location')}</span>${ICON.chev}</button>`;
   if (S.busy) return head + from + `<div class="busy empty" id="busyw">${esc(S.busyMsg) || (DATA.state === 'ready' ? 'Finding a way with no unprotected lefts' : 'Getting the LA roads ready')}</div>` + hills;
   if (S.err) return head + from + `<div class="err"><b>${esc(S.err.title)}</b><p>${esc(S.err.body)}</p>`
@@ -1752,6 +1758,7 @@ function openHills(){
     <div class="group hillg"><svg viewBox="0 0 230 205" width="230" height="205" aria-hidden="true">${h}</svg>
       <div class="hname" id="hname"></div><div class="hline" id="hline"></div>
       <input type="range" min="0" max="3" step="1" id="hrange" value="${hillIdx()}" aria-label="How hard arrow lets her car work on hills">
+      <div class="hticks">${HILLS.map((h, i)=>`<button class="htk" data-h="${i}"><b>${h.grade}%</b><i>~${h.rpm.toLocaleString('en-US')} rpm</i></button>`).join('')}</div>
       <div class="hends"><span>Avoid more hills</span><span>Faster routes</span></div></div>
     <div class="mini" style="padding:0 4px">An estimate for her automatic Spectra on the steepest climb of a route, not a live reading. Steepest climb arrow plans for: <b id="hpct"></b>. Steeper streets are still used when there’s no other way, never “no route”.</div>`, s=>{
     const show = i=>{
@@ -1761,10 +1768,12 @@ function openHills(){
       s.querySelector('#trpm').textContent = `about ${st.rpm.toLocaleString('en-US')}`;
       s.querySelector('#tneedle').style.transform = `rotate(${ang(st.rpm)}deg)`;
       s.querySelector('#hpct').textContent = `${st.grade}%`;
+      s.querySelectorAll('.htk').forEach(b=>b.classList.toggle('on', +b.dataset.h === i));
     };
     const rg = s.querySelector('#hrange');
     rg.addEventListener('input', ()=>{ show(+rg.value); if (navigator.vibrate) navigator.vibrate(8); });
     rg.addEventListener('change', ()=>setHill(+rg.value));
+    s.querySelectorAll('.htk').forEach(b=>b.onclick = ()=>{ rg.value = b.dataset.h; show(+rg.value); setHill(+rg.value); });
     show(hillIdx());
   });
 }
@@ -2216,7 +2225,7 @@ function openSettings(){
     </div>
     <div class="group">
       ${['home', 'work'].map(f=>{ const p = okPlace(cfg[f]); return `<div class="row"><span class="k">${FAV[f]}</span><span class="rowbtns"><span class="mini favname">${p ? esc(p.name) : 'not set'}</span>${p ? `<button class="sec" data-fav-rm="${f}">Remove</button>` : ''}</span></div>`; }).join('')}
-      <div class="row"><span class="k">Hills</span><button class="sec" data-s="hills">${esc(HILLS[hillIdx()].name)} · ${HILLS[hillIdx()].grade}%</button></div>
+      <div class="row"><span class="k">Hills</span><button class="sec" data-s="hills">${esc(HILLS[hillIdx()].name)} · ${HILLS[hillIdx()].grade}% · ~${HILLS[hillIdx()].rpm.toLocaleString('en-US')} rpm</button></div>
       <div class="row col"><div style="display:flex;justify-content:space-between;align-items:center"><span class="k">Simulate drives</span><label class="switch"><input type="checkbox" id="simdrv" ${cfg.sim ? 'checked' : ''}><span></span></label></div>
         <div class="mini">For testing at home: Drive moves along the route at 4× speed instead of following GPS.</div></div>
     </div>
